@@ -1,270 +1,1425 @@
-/* Scope the desktop palette to the main window so floating dialogs keep their own theme. */
-#app-mount [class*="base_"]:has([class*="sidebarList_"]) {
-    --font-primary: "Segoe UI", Tahoma, "Liberation Sans", sans-serif;
-    --font-display: var(--font-primary);
+/*
+ * Colors and measurements follow Skype 7.0 for Windows:
+ * sidebar #f3fcfe, selection #c7edfc, received #c7edfc, sent #e5f7fd, accent #00aff0.
+ */
+
+:root {
+    --sk-blue: #00aff0;
+    --sk-link: #0095cc;
+    --sk-side: #f3fcfe;
+    --sk-selected: #c7edfc;
+    --sk-sent: #e5f7fd;
+    --sk-text: #333;
+    --sk-gray: #777;
+    --sk-line: #e2e8ea;
+    --sk-ring: #0078a8;
+    --sk-font: "Segoe UI", selawik, "Open Sans", tahoma, sans-serif;
+    --sk-light: "Segoe UI Light", "Selawik Light", "Segoe UI", selawik, "Open Sans", sans-serif;
+}
+
+/* ---------- Discord's own light theme, tuned to Skype ---------- */
+
+html.theme-light,
+html.theme-light .theme-light {
+    --font-primary: var(--sk-font);
+    --font-display: var(--sk-font);
     --background-base-lowest: #fff;
-    --background-base-lower: #e9f7fc;
+    --background-base-lower: #fff;
     --background-base-low: #fff;
-    --background-surface-high: #f2f9fc;
-    --background-surface-higher: #e6f4fa;
-    --background-surface-highest: #fff;
-    --background-mod-subtle: #e7f6fd;
-    --background-mod-normal: #cef0ff;
-    --background-mod-strong: #b7eaff;
-    --background-message-hover: #f8fcfe;
-    --background-primary: #fff;
-    --background-secondary: #eef9fd;
-    --background-tertiary: #d9f2fc;
-    --channeltextarea-background: #fff;
-    --chat-background-default: #fff;
-    --chat-text-muted: #637786;
-    --text-default: #243744;
-    --text-normal: #243744;
-    --text-strong: #132b39;
-    --text-muted: #5d707b;
-    --text-link: #0077ad;
-    --header-primary: #172d3a;
-    --header-secondary: #587281;
-    --channels-default: #324953;
-    --channel-icon: #4388a8;
-    --interactive-normal: #345b70;
-    --interactive-hover: #0075a7;
-    --interactive-active: #005981;
-    --interactive-muted: #718693;
-    --icon-default: #3d738c;
-    --icon-muted: #597687;
-    --icon-strong: #06688e;
-    --border-muted: #dbeaf0;
-    --border-subtle: #c8e2ec;
-    --app-frame-border: #badce9;
-    --brand-500: #008fcb;
-    font-family: var(--font-primary);
-    background: white;
-    color: var(--text-default);
-}
-
-#app-mount [class*="base_"] > [class*="bar_"] {
-    background: linear-gradient(#f8fcfe, #e4eef4);
-    border-bottom: 1px solid #b8d7e5;
-    color: #284754;
-}
-
-#app-mount [class*="guilds_"] {
-    background: linear-gradient(#00aff0, #008bc4);
-    --background-base-lowest: transparent;
-    --background-base-lower: transparent;
+    --background-surface-high: #fff;
     --background-surface-higher: #fff;
+    --background-surface-highest: #fff;
+    --background-mod-subtle: #eef9fd;
+    --background-mod-normal: #dff4fc;
+    --background-mod-strong: var(--sk-selected);
+    --background-brand: var(--sk-blue);
+    --background-gradient-lowest: #fff;
+    --chat-background-default: #fff;
+    --channel-background-default: #fff;
+    --channeltextarea-background: #fff;
+    --message-background-hover: transparent;
+    --message-mentioned-background-default: transparent;
+    --message-mentioned-background-hover: transparent;
+    --text-default: var(--sk-text);
+    --text-strong: #222;
+    --text-subtle: #555;
+    --text-muted: var(--sk-gray);
+    --text-link: var(--sk-link);
+    --text-brand: var(--sk-link);
+    --channels-default: var(--sk-text);
+    --channel-icon: var(--sk-blue);
+    --icon-default: var(--sk-link);
+    --icon-subtle: var(--sk-link);
+    --icon-brand: var(--sk-blue);
+    --mention-background: transparent;
+    --mention-foreground: #0078a8;
+    --border-focus: var(--sk-ring);
+    --border-subtle: var(--sk-line);
+    --border-muted: var(--sk-line);
+    --app-frame-border: var(--sk-line);
+    --control-primary-background-default: var(--sk-blue);
+    --control-primary-background-hover: #009cd8;
+    --control-primary-background-active: #0086bb;
+    --control-primary-border-default: transparent;
+    --interactive-background-selected: var(--sk-selected);
+    --interactive-background-hover: #e3f6fd;
+    --interactive-text-default: #444;
+    --interactive-text-hover: #222;
+    --interactive-text-active: #222;
+    --input-border-default: #a5d9ee;
+    --input-border-active: var(--sk-blue);
 }
 
-#app-mount [class*="sidebarList_"],
-#app-mount [class*="sidebarList_"] :is([class*="privateChannels_"], #channels, [class*="scroller_"]),
-#app-mount [class*="membersWrap_"] {
-    background: #f3faff;
+/* ---------- Window: caption, menu bar, frame ---------- */
+
+#app-mount [class*="base_"]:has(> [class*="bar_"] > #vc-skype-menubar) {
+    --custom-app-top-bar-height: 52px;
+    --custom-guild-list-width: 0px;
+    --custom-app-panels-height: 0px;
+
+    font-family: var(--sk-font);
+    background: #fff;
+}
+
+html[data-sk-rail] #app-mount [class*="base_"]:has(> [class*="bar_"] > #vc-skype-menubar) {
+    --custom-guild-list-width: 72px;
+}
+
+html[data-sk-frame] #app-mount [class*="base_"]:has(> [class*="bar_"] > #vc-skype-menubar) {
+    box-sizing: border-box;
+    padding: 0 8px 8px;
+    background: #6cadf6;
+}
+
+#app-mount [class*="bar_"]:has(> #vc-skype-menubar) {
+    align-items: start;
+    height: 52px;
+    background: #6cadf6;
+    border: 0;
+}
+
+html:not([data-sk-frame]) #app-mount [class*="bar_"]:has(> #vc-skype-menubar) {
+    background: #fff;
+}
+
+#app-mount [class*="bar_"]:has(> #vc-skype-menubar) > [class*="title_"],
+#app-mount [class*="bar_"]:has(> #vc-skype-menubar) > [class*="leading_"] {
+    display: none;
+}
+
+#app-mount [class*="bar_"]:has(> #vc-skype-menubar) > [class*="trailing_"] {
+    z-index: 1;
+    height: 28px;
+    margin-inline-start: auto;
+
+    --icon-default: #16324a;
+    --icon-subtle: #16324a;
+    --interactive-icon-default: #16324a;
+}
+
+#vc-skype-menubar {
+    position: absolute;
+    inset: 0;
+    color: #111;
+    font: 13px var(--sk-font);
+}
+
+#vc-skype-menubar .sk-caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    font-size: 15px;
+}
+
+#vc-skype-menubar .sk-caption svg {
+    position: absolute;
+    inset-inline-start: 4px;
+}
+html:not([data-sk-frame]) #vc-skype-menubar .sk-caption {
+    justify-content: start;
+    padding-inline-start: 32px;
+    font-size: 13px;
+}
+html:not([data-sk-frame]) #vc-skype-menubar .sk-caption svg {
+    inset-inline-start: 8px;
+}
+
+#vc-skype-menubar .sk-menus {
+    display: flex;
+    box-sizing: border-box;
+    height: 24px;
+    background: #fbfbfb;
+    box-shadow: inset 0 -1px #ececec;
+    -webkit-app-region: no-drag;
+}
+
+#vc-skype-menubar button {
+    padding: 0 8px;
+    background: none;
+    color: inherit;
+    font: inherit;
+}
+
+#vc-skype-menubar button:hover,
+#vc-skype-menubar button:focus-visible {
+    background: #d5e9fb;
+}
+
+/* Classic Windows menus, for our menu bar and every context menu. */
+#app-mount [class*="menu_"][role="menu"] {
+    padding: 4px;
+    background: #fff;
+    border: 1px solid #b7b7b7;
+    border-radius: 0;
+    box-shadow: 3px 3px 4px #0004;
+    font-family: var(--sk-font);
+}
+
+#app-mount [role="menu"] [class*="item_"][role^="menuitem"] {
+    min-height: 24px;
+    margin: 0;
+    padding: 4px 12px 4px 24px;
+    border-radius: 0;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+#app-mount [class*="menu_"][role="menu"] > [class*="scroller_"] {
+    padding: 0;
+}
+#app-mount [role="menu"] [class*="item_"][role^="menuitem"] [class*="text_"] {
+    font: inherit;
+}
+#app-mount [role="menu"] [aria-checked="true"] [class*="outerRadioFill_"] {
+    fill: var(--sk-blue);
+}
+#app-mount [role="menu"] [class*="separator_"] {
+    margin: 4px 0 4px 24px;
+}
+#app-mount [role="menu"] [class*="item_"][class*="focused_"] {
+    background: #d5e9fb;
+    color: #111;
+}
+
+/* ---------- Contact list ---------- */
+
+html:not([data-sk-rail]) #app-mount [class*="guilds_"] {
+    display: none;
+}
+html[data-sk-rail] #app-mount [class*="guilds_"] {
+    background: #dcf3fb;
+}
+
+/* Still resizable, but offset by the server rail it no longer contains. */
+#app-mount [class*="sidebar_"]:has(#vc-skype-sidebar),
+#app-mount [class*="sidebarList_"] {
+    --sk-width: max(200px, var(--custom-guild-sidebar-width) - 110px);
+
+    width: var(--sk-width);
+}
+
+html[data-sk-rail] #app-mount [class*="sidebar_"]:has(#vc-skype-sidebar) {
+    width: calc(var(--sk-width) + 72px);
+}
+#app-mount [class*="sidebar_"]:has(#vc-skype-sidebar)::after {
+    display: none;
+}
+
+#app-mount [class*="sidebar_"]:has(#vc-skype-sidebar) {
+    background: var(--sk-side);
+    border: 0;
     border-radius: 0;
 }
 
 #app-mount [class*="sidebarList_"] {
-    border-inline-end: 1px solid #b5ddeb;
-    --background-base-low: #f3faff;
-    --background-base-lower: #f3faff;
-    --background-base-lowest: #f3faff;
-}
-
-#app-mount [class*="panels_"] {
-    background: #e3f5fd;
-    border: 1px solid #b3dbea;
-    border-radius: 3px;
-}
-
-#vc-classic-skype {
-    flex: none;
-    background: linear-gradient(#00aff0, #00a1df);
-    font: 14px/1.35 "Segoe UI", "Liberation Sans", sans-serif;
-}
-
-#vc-classic-skype button {
-    background: transparent;
-    font: inherit;
-    color: white;
+    background: var(--sk-side);
     border: 0;
+    border-inline-end: 1px solid #dcebf0;
     border-radius: 0;
-    cursor: pointer;
+
+    --background-base-lowest: var(--sk-side);
+    --background-base-lower: var(--sk-side);
+    --background-base-low: var(--sk-side);
+    --background-gradient-lowest: var(--sk-side);
 }
 
-#vc-classic-skype .sk-profile {
+#vc-skype-sidebar {
+    position: relative;
+    flex: none;
+    min-height: 0;
+    color: var(--sk-text);
+    font: 14px/1.3 var(--sk-font);
+}
+
+#vc-skype-sidebar:not(:has([data-channels])) {
+    flex: 1;
+}
+#vc-skype-sidebar:not(:has([data-channels])) ~ nav {
+    display: none;
+}
+#vc-skype-sidebar > div,
+#vc-skype-sidebar .sk-sidebar {
+    height: 100%;
+}
+.sk-sidebar {
     display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px;
-    width: 100%;
+    flex-direction: column;
+}
+
+#vc-skype-sidebar button {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
     text-align: start;
 }
 
-#vc-classic-skype img {
-    border: 2px solid white;
-    border-radius: 5px;
-    background: #d7f5ff;
+.sk-clouds {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+.sk-cloud {
+    fill: var(--sk-side);
 }
 
-#vc-classic-skype span { min-width: 0; }
+.sk-avatar {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #a8d5e3;
+    color: #fff;
+}
 
-#vc-classic-skype strong {
+/* Keeps pale pictures from dissolving into the pale list. */
+.sk-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    outline: 1px solid oklch(0 0 0 / 0.1);
+    outline-offset: -1px;
+    object-fit: cover;
+}
+.sk-avatar .sk-status {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+}
+
+#vc-skype-sidebar .sk-me {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 16px 8px;
+}
+
+.sk-row-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sk-row-text > * {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sk-row-text small {
+    color: var(--sk-gray);
+    font-size: 12px;
+}
+
+.sk-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    margin: 0 16px 8px;
+    padding-inline-start: 2px;
+    border-bottom: 1px solid #cfe3ea;
+    color: var(--sk-blue);
+}
+
+.sk-search:focus-within {
+    border-color: var(--sk-ring);
+    box-shadow: 0 1px var(--sk-ring);
+}
+
+.sk-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 0;
+    background: none;
+    border: 0;
+    outline: none;
+    color: var(--sk-text);
+    font: inherit;
+}
+
+.sk-search input::placeholder {
+    color: var(--sk-text);
+    opacity: 1;
+}
+
+#vc-skype-sidebar .sk-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 16px;
+}
+.sk-nav svg {
+    color: var(--sk-blue);
+}
+
+#vc-skype-sidebar .sk-tabs {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    padding: 0 16px;
+    border-bottom: 1px solid #cfe3ea;
+}
+
+#vc-skype-sidebar .sk-tabs button {
+    position: relative;
+    height: 38px;
+    text-transform: uppercase;
+}
+#vc-skype-sidebar .sk-tabs button:hover,
+#vc-skype-sidebar .sk-tabs [aria-selected="true"] {
+    color: var(--sk-link);
+}
+
+/* The notch that points from the line up at the open tab. */
+#vc-skype-sidebar .sk-tabs [aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: calc(50% - 6px);
+    width: 10px;
+    height: 10px;
+    transform: rotate(45deg);
+    background: var(--sk-side);
+    border: solid #cfe3ea;
+    border-width: 1px 0 0 1px;
+}
+
+#vc-skype-sidebar .sk-tabs [data-unread]::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    inset-inline-end: -8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f7941e;
+}
+
+.sk-list {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #b9d5df transparent;
+}
+.sk-list h3 {
+    padding: 12px 16px 8px;
+    color: var(--sk-gray);
+    font-size: 13px;
+}
+.sk-list p {
+    padding: 16px;
+    color: var(--sk-gray);
+}
+
+#vc-skype-sidebar .sk-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 50px;
+    padding: 0 16px;
+    content-visibility: auto;
+    contain-intrinsic-height: 50px;
+}
+
+#vc-skype-sidebar .sk-row:hover {
+    background: #e1f5fc;
+}
+#vc-skype-sidebar .sk-row[aria-current] {
+    background: var(--sk-selected);
+}
+.sk-row[data-unread] .sk-row-text > span {
+    font-weight: 600;
+}
+.sk-row b {
+    color: #f7941e;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+#vc-skype-sidebar .sk-link {
+    padding: 12px 16px;
+    color: var(--sk-link);
+}
+#vc-skype-sidebar .sk-link:hover {
+    text-decoration: underline;
+}
+#vc-skype-sidebar .sk-back {
+    width: 100%;
+    padding-bottom: 4px;
+}
+#vc-skype-sidebar .sk-filter {
+    display: block;
+    min-height: 24px;
+    margin: 12px 16px 8px;
+    color: var(--sk-gray);
+    font-size: 13px;
+}
+.sk-filter::after {
+    content: "▾";
+    margin-inline-start: 4px;
+    color: var(--sk-blue);
+}
+
+/* The accent blue is too pale for a focus ring on these backgrounds. */
+:is(#vc-skype-menubar, #vc-skype-sidebar, #vc-skype-header, #vc-skype-send) button:focus-visible {
+    outline: 2px solid var(--sk-ring);
+    outline-offset: -2px;
+}
+
+.sk-hidden {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- A group's channels, shown under the Groups tab ---------- */
+
+#vc-skype-sidebar ~ nav {
+    flex: 1;
+    min-height: 0;
+}
+
+#vc-skype-sidebar
+    ~ nav
+    :is(
+        [class*="headerGlass_"],
+        [class*="headerEllipse"],
+        [class*="bannerImage_"],
+        [class*="animatedContainer_"]
+    ),
+#vc-skype-sidebar
+    ~ nav
+    #channels
+    :is([class*="containerWithMargin_"]:has([class*="progress"]), [class*="sectionDivider_"]) {
+    display: none;
+}
+
+#vc-skype-sidebar ~ nav #channels {
+    scrollbar-gutter: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #b9d5df transparent;
+}
+#vc-skype-sidebar ~ nav header {
+    height: 36px;
+    padding: 0 8px;
+    border: 0;
+    box-shadow: none;
+}
+#vc-skype-sidebar ~ nav header h2 {
+    color: var(--sk-text);
+    font: 600 14px var(--sk-font);
+}
+#vc-skype-sidebar ~ nav #channels h3 {
+    color: var(--sk-gray);
+    font: 13px var(--sk-font);
+}
+#vc-skype-sidebar ~ nav #channels [class*="wrapper_"] {
+    margin-inline: 0;
+}
+
+#vc-skype-sidebar ~ nav #channels [class*="link_"] {
+    padding-inline: 16px 8px;
+    border-radius: 0;
+}
+
+#vc-skype-sidebar ~ nav #channels [class*="link_"]:hover {
+    background: #e1f5fc;
+}
+#vc-skype-sidebar ~ nav #channels [class*="modeSelected_"] [class*="link_"] {
+    background: var(--sk-selected);
+}
+#vc-skype-sidebar ~ nav #channels [class*="name_"] {
+    color: var(--sk-text);
+    font-family: var(--sk-font);
+    font-size: 14px;
+    font-weight: 400;
+}
+#vc-skype-sidebar ~ nav #channels [class*="name_"] * {
+    font: inherit;
+}
+#vc-skype-sidebar ~ nav header svg {
+    color: var(--sk-link);
+}
+#vc-skype-sidebar ~ nav #channels [class*="modeUnread"] [class*="name_"] {
+    font-weight: 600;
+}
+
+#vc-skype-sidebar ~ nav #channels [class*="iconContainer_"] {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-inline-end: 8px;
+    border-radius: 50%;
+    background: #a8d5e3;
+}
+
+#vc-skype-sidebar ~ nav #channels [class*="iconContainer_"] svg {
+    width: 14px;
+    height: 14px;
+    color: #fff;
+}
+#vc-skype-sidebar ~ nav #channels [class*="unread_"]:empty {
+    display: none;
+}
+
+#app-mount [class*="sidebar_"] [class*="numberBadge_"] {
+    background: none !important;
+    color: #f7941e;
+    font: 600 14px var(--sk-font);
+}
+
+/* Skype kept account controls in its menus. Discord's panel only returns during a call. */
+html:not([data-sk-in-call]) #app-mount [class*="panels_"] {
+    display: none;
+}
+
+#app-mount [class*="panels_"] {
+    background: #fff;
+    border: 1px solid #a5d9ee;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ---------- Conversation header ---------- */
+
+#app-mount [class*="base_"]:has(#vc-skype-sidebar) > [class*="content_"] {
+    background: #dcebf0;
+}
+#app-mount [class*="page_"] {
+    background: #fff;
+    border: 0;
+}
+
+#app-mount [class*="subtitleContainer_"]:has(> #vc-skype-header) {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    box-sizing: border-box;
+    height: 81px;
+    min-height: 81px;
+    background: #fff;
+    border-bottom: 1px solid var(--sk-line);
+}
+
+#app-mount [class*="subtitleContainer_"]:has(> #vc-skype-header) {
+    container: sk-head / inline-size;
+}
+#vc-skype-header {
+    overflow: hidden;
+    flex: 1 1 200px;
+    min-width: 0;
+    font-family: var(--sk-font);
+}
+
+.sk-peer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 100%;
+    padding: 0;
+    padding-inline-start: 16px;
+    background: none;
+    color: var(--sk-text);
+    text-align: start;
+}
+
+.sk-peer .sk-avatar > svg {
+    width: 36px;
+    height: 36px;
+}
+.sk-peer .sk-avatar .sk-status {
+    display: none;
+}
+.sk-peer-text {
+    min-width: 0;
+}
+
+.sk-peer-text > * {
     display: block;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    font-size: 18px;
-    font-weight: 500;
 }
 
-#vc-classic-skype small {
-    font-size: 13px;
-    text-transform: capitalize;
+.sk-peer strong {
+    font: 300 24px/1.3 var(--sk-light);
 }
-
-#vc-classic-skype small::before {
-    content: "";
-    display: inline-block;
-    margin-inline-end: 5px;
-    width: 9px;
-    height: 9px;
-    border: 2px solid white;
-    border-radius: 50%;
-    background: #72c900;
+.sk-peer small {
+    color: #555;
+    font: 13px/1.4 var(--sk-font);
+}
+.sk-peer small svg {
+    margin-inline-end: 8px;
     vertical-align: -2px;
 }
 
-#vc-classic-skype[data-status="idle"] small::before { background: #ffb900; }
-#vc-classic-skype[data-status="dnd"] small::before { background: #ec4635; }
-#vc-classic-skype:is([data-status="offline"], [data-status="invisible"]) small::before { background: #a3b7be; }
-#vc-classic-skype nav { display: flex; background: #d9f3ff; }
-#vc-classic-skype nav button {
-    flex: 1;
-    color: #006e9c;
-    padding: 9px 0;
-    border: 1px solid #b3e2f4;
-}
-
-#vc-classic-skype button:hover { background: #ffffff30; }
-#vc-classic-skype nav button:hover { background: white; }
-#vc-classic-skype button:focus-visible { outline: 2px solid #003f63; outline-offset: -3px; }
-
-#app-mount [class*="sidebarList_"] [class*="selected_"] > [class*="link_"],
-#app-mount [class*="sidebarList_"] [aria-selected="true"] {
-    background: #c2edff;
-    border-radius: 2px;
-}
-
-#app-mount [class*="chat_"] [class*="title_"]:has([class*="toolbar_"]) {
-    background: linear-gradient(white, #f2faff);
-    border-bottom: 1px solid #c2e0eb;
-    min-height: 62px;
+#vc-skype-header ~ section {
+    container-type: normal;
+    flex: 0 0 auto;
+    width: auto;
+    height: 80px;
+    min-height: 0;
+    padding: 0 16px 0 8px;
+    background: none;
+    border: 0;
     box-shadow: none;
 }
 
-#app-mount [class*="chat_"] [class*="toolbar_"] [role="button"]:is([aria-label*="Call"], [aria-label*="Video"]) {
-    background: #00a8e8;
+#vc-skype-header ~ section > [class*="upperContainer_"] {
+    height: 80px;
+    align-items: center;
+}
+#vc-skype-header ~ section [class*="children_"] {
+    display: none;
+}
+#vc-skype-header ~ section [class*="toolbar_"] {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+}
+
+#vc-skype-header ~ section [class*="toolbar_"] > [class*="iconWrapper_"] {
+    width: 32px;
+    height: 32px;
+    margin: 0;
     border-radius: 50%;
-    padding: 7px;
-    color: white;
-    --interactive-normal: white;
-    --icon-default: white;
+    color: var(--sk-blue);
 }
 
-#app-mount [class*="chatContent_"] { background: white; }
-#app-mount [id^="chat-messages-"] [class*="username_"] {
-    color: #007aaa !important;
-    font: 600 14px/1.4 var(--font-primary);
+#vc-skype-header ~ section [class*="toolbar_"] > [class*="iconWrapper_"] svg {
+    width: 20px;
+    height: 20px;
+    color: var(--sk-blue);
+}
+#vc-skype-header ~ section [class*="toolbar_"] > [class*="iconWrapper_"]:hover {
+    background: var(--sk-sent);
 }
 
-#app-mount [id^="chat-messages-"] [class*="timestamp_"] {
-    color: #60747d;
-    font-size: 12px;
-}
-
-/* Leave compact mode, system notices, and attachment-only rows in their native flow. */
-#app-mount [id^="chat-messages-"] [class*="cozy_"] {
-    --sk-bubble: #f0f3f5;
-}
-
-#app-mount [id^="chat-messages-"] [data-is-self="true"],
-#app-mount [id^="chat-messages-"][data-is-self="true"] [class*="cozy_"] { --sk-bubble: #dcf4ff; }
-
-#app-mount [id^="chat-messages-"] [class*="cozy_"]:not([class*="isSystemMessage_"]) [id^="message-content-"]:not(:empty) {
-    display: block;
+/* The large round buttons: video, call, add people. */
+#vc-skype-header
+    ~ section
+    [class*="toolbar_"]
+    > [class*="iconWrapper_"]:is(
+        [aria-label*="Voice Call"],
+        [aria-label*="Video Call"],
+        [aria-label*="to DM"],
+        [aria-label*="Member List"]
+    ) {
     box-sizing: border-box;
-    width: fit-content;
-    max-width: min(85%, 48rem);
-    margin: 2px 0;
-    padding: 8px 13px;
+    order: 5;
+    width: 40px;
+    height: 40px;
+    margin-inline-start: 12px;
+    border: 2px solid var(--sk-blue);
+}
+
+#vc-skype-header ~ section [class*="toolbar_"] > [aria-label*="Video Call"] {
+    order: 3 !important;
+}
+#vc-skype-header ~ section [class*="toolbar_"] > [aria-label*="Voice Call"] {
+    order: 4 !important;
+}
+#vc-skype-header
+    ~ section
+    [class*="toolbar_"]
+    > :is([aria-label*="Voice Call"], [aria-label*="Video Call"]) {
+    background: var(--sk-blue) !important;
+}
+#vc-skype-header
+    ~ section
+    [class*="toolbar_"]
+    > :is([aria-label*="Voice Call"], [aria-label*="Video Call"]):hover {
+    background: #009cd8 !important;
+}
+#vc-skype-header
+    ~ section
+    [class*="toolbar_"]
+    > :is([aria-label*="Voice Call"], [aria-label*="Video Call"])
+    svg {
+    color: #fff !important;
+}
+
+#vc-skype-header ~ section [class*="toolbar_"] [class*="searchBar_"] {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #cfe3ea;
+    border-radius: 0;
+}
+
+#vc-skype-header ~ section [class*="toolbar_"] > [class*="search_"] {
+    order: 1;
+    width: 160px;
+    margin: 0;
+    margin-inline-end: 8px;
+}
+#vc-skype-header ~ section [class*="toolbar_"] > [class*="search_"] [class*="search_"] {
+    width: 100%;
+}
+#vc-skype-header ~ section [class*="toolbar_"] > [class*="iconWrapper_"] {
+    order: 2;
+}
+
+/* When space runs out, search folds down to its icon so the name stays readable. It opens again on focus. */
+@container sk-head (max-width: 720px) {
+    #vc-skype-header ~ section [class*="toolbar_"] > [class*="search_"]:not(:focus-within) {
+        overflow: hidden;
+        width: 32px;
+        direction: rtl;
+    }
+}
+
+@container sk-head (max-width: 480px) {
+    .sk-peer .sk-avatar {
+        width: 40px !important;
+        height: 40px !important;
+    }
+    .sk-peer strong {
+        font-size: 20px;
+    }
+    #vc-skype-header ~ section {
+        padding: 0 8px;
+    }
+    #vc-skype-header ~ section [class*="toolbar_"] > [class*="iconWrapper_"] {
+        margin-inline-start: 0 !important;
+    }
+}
+
+/* ---------- Messages ---------- */
+
+#app-mount [class*="chatContent_"] {
+    background: #fff;
+}
+#app-mount [class*="chatGradient"] {
+    display: none;
+}
+
+[id^="chat-messages-"] .sk-time {
+    display: none;
+}
+
+[id^="chat-messages-"] [class*="cozy_"][class*="message_"] {
+    --sk-bubble: var(--sk-selected);
+    --sk-reply: 0px;
+
+    min-height: 0;
+    margin-top: 0;
+    padding: 0 92px 0 68px !important;
+    background: none !important;
+    font-family: var(--sk-font);
+}
+
+[id^="chat-messages-"] [class*="cozy_"][class*="groupStart_"] {
+    margin-top: 12px;
+}
+[id^="chat-messages-"] [class*="cozy_"][class*="message_"]::before {
+    display: none;
+}
+
+[id^="chat-messages-"] [class*="cozy_"][class*="message_"] > [class*="contents_"],
+[id^="chat-messages-"] [class*="cozy_"][class*="message_"] > [class*="container_"] {
+    margin-inline: 0 36px;
+}
+
+/* Lets the time be placed against the whole message instead of its attachments. */
+[id^="chat-messages-"] [class*="cozy_"][class*="message_"] > [class*="container_"] {
+    position: static;
+    padding: 0;
+}
+[id^="chat-messages-"]
+    [class*="cozy_"][class*="message_"]
+    > [class*="container_"]
+    > :not(.sk-time) {
+    margin-block: 4px;
+}
+
+[id^="chat-messages-"] [class*="cozy_"] .sk-time {
+    position: absolute;
+    top: calc(9px + var(--sk-reply));
+    right: 0;
+    display: block;
+    width: 76px;
+    color: #9cc3d5;
+    font: 600 12px/18px var(--sk-font);
+    font-variant-numeric: tabular-nums;
+    text-align: start;
+    white-space: nowrap;
+}
+
+/* Discord's own timestamps are replaced by the column above. */
+[id^="chat-messages-"] [class*="cozy_"] [class*="timestamp_"]:not([class*="edited_"]):has(time) {
+    display: none;
+}
+
+[id^="chat-messages-"] [class*="cozy_"] [class*="avatarDecoration_"] {
+    display: none;
+}
+
+[id^="chat-messages-"] [class*="cozy_"][class*="message_"]:has(> [class*="repliedMessage_"]) {
+    --sk-reply: 22px;
+}
+[id^="chat-messages-"] [class*="cozy_"] > [class*="repliedMessage_"] {
+    margin-inline-end: 36px;
+    color: var(--sk-gray);
+    font-size: 13px;
+}
+[id^="chat-messages-"] [class*="cozy_"] > [class*="repliedMessage_"]::before {
+    border-color: #a5d9ee;
+}
+
+[id^="chat-messages-"] [class*="cozy_"] img[class*="avatar_"] {
+    top: var(--sk-reply);
+    left: 16px;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    border-radius: 50%;
+}
+
+[id^="chat-messages-"] [class*="cozy_"] h3[class*="header_"] {
+    display: block;
+    min-height: 0;
+    line-height: 18px;
+}
+
+[id^="chat-messages-"] [class*="cozy_"] h3 [class*="username_"] {
+    color: var(--sk-gray) !important;
+    background: none !important;
+    -webkit-text-fill-color: currentcolor;
+    font: 12px/18px var(--sk-font);
+}
+
+/* Includes Nitro's custom name fonts and colors. */
+[id^="chat-messages-"] [class*="cozy_"] h3 [class*="username_"] *,
+#app-mount [class*="members_"] [class*="username_"] *,
+#app-mount [class*="peopleColumn_"] [class*="username_"] * {
+    background: none !important;
+    color: inherit !important;
+    font: inherit;
+    -webkit-text-fill-color: currentcolor;
+}
+
+[id^="chat-messages-"] [class*="cozy_"] h3 [class*="clanTag"],
+[id^="chat-messages-"] [class*="cozy_"] h3 [class*="chipletContainer"] {
+    display: none;
+}
+
+[id^="chat-messages-"]
+    [class*="cozy_"]:not([class*="isSystemMessage_"], [class*="systemMessage_"])
+    [class*="contents_"]
+    > [id^="message-content-"]:not(:empty) {
+    position: relative;
+    overflow: visible;
+    box-sizing: border-box;
+    min-height: 36px;
+    margin: 0;
+    /* The bubble spans the conversation as in Skype, while lines stay a readable length. */
+    padding: 8px max(16px, 100% - 616px) 8px 16px;
     border-radius: 5px;
     background: var(--sk-bubble);
-    color: #222f36;
-    font: 15px/1.45 var(--font-primary);
+    color: var(--sk-text);
+    font: 14px/20px var(--sk-font);
     overflow-wrap: anywhere;
 }
 
-#app-mount [id^="chat-messages-"] [class*="cozy_"] [class*="contents_"]:has(> h3) > [id^="message-content-"]:not(:empty)::before {
+/* The pointer towards the sender. */
+[id^="chat-messages-"]
+    [class*="cozy_"][class*="groupStart_"]
+    [class*="contents_"]
+    > [id^="message-content-"]:not(:empty)::before {
     content: "";
     position: absolute;
-    inset-inline-start: -8px;
-    top: 8px;
-    border-block: 7px solid transparent;
-    border-inline-end: 9px solid var(--sk-bubble);
+    top: 12px;
+    left: -6px;
+    border: solid transparent;
+    border-width: 6px 6px 6px 0;
+    border-right-color: var(--sk-bubble);
 }
 
-#app-mount [class*="chatContent_"] [class*="channelTextArea_"] {
-    border: 1px solid #98cfe8;
-    border-radius: 4px;
-    background: white;
-    box-shadow: inset 0 1px 3px #007bab10;
+/* Replaces the edge marker Discord draws on messages that mention you, or that you jumped or are replying to. */
+[id^="chat-messages-"]
+    [class*="cozy_"]:is([class*="mentioned_"], [class*="replying_"], [class*="highlighted_"])
+    [class*="contents_"]
+    > [id^="message-content-"]:not(:empty) {
+    box-shadow: inset 4px 0 var(--sk-mark, var(--sk-ring));
+}
+[id^="chat-messages-"] [class*="cozy_"][class*="mentioned_"] {
+    --sk-mark: #f7941e;
 }
 
-#app-mount [class*="chatContent_"] [class*="channelTextArea_"]:focus-within {
-    border-color: #00aff0;
-    box-shadow: 0 0 0 1px #00aff0;
+/* Consecutive messages share one bubble. */
+[id^="chat-messages-"]:has(+ [id^="chat-messages-"] [class*="cozy_"]:not([class*="groupStart_"]))
+    [class*="contents_"]
+    > [id^="message-content-"]:not(:empty) {
+    border-end-start-radius: 0 !important;
+    border-end-end-radius: 0 !important;
 }
 
-#app-mount [class*="channelTextArea_"] [class*="scrollableContainer_"] {
-    background: transparent;
-    min-height: 64px;
+[id^="chat-messages-"]
+    + [id^="chat-messages-"]
+    [class*="cozy_"]:not([class*="groupStart_"])
+    [class*="contents_"]
+    > [id^="message-content-"]:not(:empty) {
+    border-start-start-radius: 0 !important;
+    border-start-end-radius: 0 !important;
 }
 
-@media (max-height: 600px) {
-    #vc-classic-skype .sk-profile { display: none; }
+/* Names sit above the bubble in groups, so the avatar and time move down next to it. */
+html:not([data-sk-dm])
+    [id^="chat-messages-"]:not([data-is-self="true"])
+    [class*="cozy_"][class*="groupStart_"]
+    img[class*="avatar_"] {
+    top: calc(18px + var(--sk-reply));
+}
+html:not([data-sk-dm])
+    [id^="chat-messages-"]:not([data-is-self="true"])
+    [class*="cozy_"][class*="groupStart_"]
+    .sk-time {
+    top: calc(27px + var(--sk-reply));
 }
 
-/* Discord applies its own dark-mode colors directly to these labels. */
-#app-mount [class*="sidebarList_"] :is([class*="name_"], [class*="defaultColor_"]),
-#app-mount [class*="panels_"] :is([class*="title_"], [class*="animatedText_"], [class*="hovered_"]),
-#app-mount [class*="chat_"] [class*="upperContainer_"] h1 {
-    color: #28516a;
+/* Own messages: indented to the right, paler, no avatar or name. */
+[id^="chat-messages-"][data-is-self="true"] [class*="cozy_"] {
+    --sk-bubble: var(--sk-sent);
 }
 
-#app-mount [class*="sidebarList_"] [class*="modeUnread_"] [class*="name_"] {
-    color: #006296;
-    font-weight: 700;
+[id^="chat-messages-"][data-is-self="true"] [class*="cozy_"] > [class*="contents_"],
+[id^="chat-messages-"][data-is-self="true"] [class*="cozy_"] > [class*="container_"] {
+    margin-inline: 36px 0;
 }
 
-#app-mount [class*="sidebarList_"] [class*="link_"][aria-current="page"] {
-    background: #c2edff;
-    border-radius: 2px;
+[id^="chat-messages-"][data-is-self="true"]
+    [class*="cozy_"]
+    [class*="contents_"]
+    > img[class*="avatar_"],
+[id^="chat-messages-"][data-is-self="true"] [class*="cozy_"] h3[class*="header_"],
+html[data-sk-dm] [id^="chat-messages-"] [class*="cozy_"] h3[class*="header_"] {
+    display: none;
 }
 
-#app-mount [class*="sidebarList_"] [aria-current="page"] [class*="name_"] {
-    color: #00527e;
+[id^="chat-messages-"][data-is-self="true"]
+    [class*="cozy_"][class*="groupStart_"]
+    [class*="contents_"]
+    > [id^="message-content-"]:not(:empty)::before {
+    right: -6px;
+    left: auto;
+    border-width: 6px 0 6px 6px;
+    border-left-color: var(--sk-bubble);
 }
 
-#app-mount [class*="chat_"] [class*="upperContainer_"] [class*="children_"]::after {
-    background: linear-gradient(to right, transparent, #f6fcff);
+/* Date headings: plain blue text, no rule. */
+#app-mount [class*="divider_"][role="separator"] {
+    border-color: transparent;
 }
 
-#app-mount [class*="sidebarList_"] :is(header, [class*="link_"]) svg,
-#app-mount [class*="upperContainer_"] [class*="icon_"] {
-    color: #377899;
+#app-mount [class*="divider_"][role="separator"] > [class*="content_"] {
+    background: #fff;
+    color: var(--sk-link);
+    font: 14px var(--sk-font);
 }
 
-#app-mount [class*="chatContent_"] [class*="cozy_"] [class*="contents_"] > [id^="message-content-"]:not(:empty) {
-    overflow: visible;
+#app-mount [class*="divider_"][role="separator"] [class*="unreadPill_"] {
+    background: none;
+    color: #f7941e;
+    font: 600 12px var(--sk-font);
+}
+
+#app-mount [class*="divider_"][role="separator"] [class*="unreadPillCap_"] {
+    display: none;
+}
+
+#app-mount [class*="newMessagesBar_"] {
+    top: 0;
+    right: 0;
+    left: 0;
+    padding: 0 16px 0 68px;
+    background: #fff6dd;
+    border-bottom: 1px solid #f3e3b3;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#app-mount [class*="newMessagesBar_"] * {
+    color: #6b5a22;
+    font-family: var(--sk-font);
+    font-weight: 400;
+}
+#app-mount [class*="jumpToPresentBar_"] {
+    background: var(--sk-sent);
+    border-radius: 0;
+    box-shadow: none;
+}
+#app-mount [class*="jumpToPresentBar_"] * {
+    color: #0078a8;
+}
+
+[id^="chat-messages-"] [class*="cozy_"] [class*="reactions_"] {
+    margin-block: 4px 0;
+    padding: 0;
+}
+#app-mount [class*="reactions_"] [class*="reaction_"] {
+    background: #fff;
+    border: 1px solid #cfe3ea;
+    border-radius: 12px;
+}
+#app-mount [class*="reactions_"] [class*="reactionMe_"] {
+    background: var(--sk-sent);
+    border-color: var(--sk-blue);
+}
+
+/* ---------- Message box ---------- */
+
+#app-mount [class*="page_"] [class*="chat_"] main form {
+    margin: 0;
+    padding: 12px 92px 12px 16px;
+    background: #fff;
+}
+
+#app-mount main form [class*="channelBottomBarArea_"] {
     position: relative;
+}
+
+#app-mount main form [class*="channelTextArea_"] {
+    margin: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#app-mount main form [class*="scrollableContainer_"] {
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+#app-mount main form [class*="channelTextArea_"] [class*="inner_"] {
+    padding: 0;
+    border: 0;
+}
+#app-mount main form [class*="attachWrapper_"] {
+    flex: none;
+    width: 52px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Skype's round paperclip button. */
+#app-mount main form [class*="attachButton_"][role="button"] {
+    position: static;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: #1cace3;
+}
+
+#app-mount main form [class*="attachButton_"][role="button"]:hover {
+    background: #0095cc;
+}
+#app-mount main form:not(:has([role="textbox"][contenteditable="true"])) [class*="attachWrapper_"] {
+    visibility: hidden;
+}
+#app-mount main form [class*="attachButton_"][role="button"] > * {
+    display: none;
+}
+
+#app-mount main form [class*="attachButton_"][role="button"]::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 36px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' d='m22.5 13.5-7 7.200a2 2 0 0 0 2.9 2.800l7-7.300a4 4 0 0 0-5.7-5.600l-7.4 7.600a6 6 0 0 0 8.5 8.400l5.2-5.3'/%3E%3C/svg%3E");
+}
+
+#app-mount main form [class*="textArea_"][class*="slateContainer_"] {
+    box-sizing: border-box;
+    min-height: 36px;
+    padding: 0 0 0 16px;
+    border: 1px solid #8fd3ee;
+    border-inline-end: 0;
+}
+
+#app-mount main form [class*="slateTextArea_"] {
+    min-height: 34px;
+    padding: 7px 0;
+    color: var(--sk-text);
+    font: 14px/20px var(--sk-font);
+}
+
+#app-mount main form [class*="placeholder_"] {
+    left: 16px;
+    color: #999;
+}
+#app-mount main form [class*="inner_"]:not(:has([class*="attachWrapper_"])) {
+    margin-inline-start: 52px;
+}
+#app-mount main form [class*="textArea_"][class*="slateContainer_"]:last-child {
+    border-inline-end: 1px solid #8fd3ee;
+}
+#app-mount main form:not(:has([role="textbox"][contenteditable="true"])) #vc-skype-send {
+    display: none;
+}
+
+#app-mount main form [class*="inner_"] > [class*="buttons_"] {
+    align-items: start;
+    box-sizing: border-box;
+    height: auto;
+    margin: 0;
+    padding: 1px 8px 0 0;
+    border: 1px solid #8fd3ee;
+    border-inline-start: 0;
+}
+
+#app-mount
+    main
+    form
+    [class*="inner_"]:focus-within
+    > :is([class*="textArea_"], [class*="buttons_"]) {
+    border-color: var(--sk-blue);
+}
+#app-mount main form [class*="buttons_"] [role="button"] svg {
+    width: 18px;
+    height: 18px;
+    color: var(--sk-blue);
+}
+#app-mount main form [class*="buttons_"] {
+    --icon-default: var(--sk-blue);
+    --interactive-icon-default: var(--sk-blue);
+    --interactive-text-default: var(--sk-blue);
+}
+
+html:not([data-sk-discord-buttons])
+    #app-mount
+    main
+    form
+    [class*="buttons_"]
+    > :is([class*="container_"]:has([aria-label*="Gift"]), [class*="app-launcher-entrypoint"]) {
+    display: none;
+}
+
+#vc-skype-send {
+    position: absolute;
+    right: -44px;
+    top: 0;
+}
+
+#vc-skype-send button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: none;
+    color: var(--sk-blue);
+}
+
+#vc-skype-send button:hover {
+    color: #0086bb;
+}
+
+/* ---------- Participants, Home ---------- */
+
+/* The name above already opens the profile, so one-to-one chats get the full width as in Skype. */
+html:not([data-sk-profile-panel])
+    #app-mount
+    [class*="chat_"]
+    > [class*="content_"]
+    > aside:has([class*="user-profile-sidebar"]),
+html:not([data-sk-profile-panel]) #vc-skype-header ~ section [aria-label*="User Profile"] {
+    display: none;
+}
+
+/* The start of a conversation: the header shows who it is, so the big avatar and titles go. */
+html[data-sk-dm]
+    #app-mount
+    ol[class*="scrollerInner_"]
+    > [class*="container_"]:first-of-type
+    > :is([role="img"], h3),
+html[data-sk-dm]
+    #app-mount
+    ol[class*="scrollerInner_"]
+    > [class*="container_"]:first-of-type
+    > [class*="description_"]
+    > h3 {
+    display: none;
+}
+html[data-sk-dm] #app-mount ol[class*="scrollerInner_"] > [class*="container_"]:first-of-type {
+    color: var(--sk-gray);
+    text-align: center;
+}
+html[data-sk-dm]
+    #app-mount
+    ol[class*="scrollerInner_"]
+    > [class*="container_"]:first-of-type
+    [class*="responsive_"] {
+    justify-content: center;
+}
+
+#app-mount :is([class*="membersWrap_"], [class*="members_"]) {
+    background: var(--sk-side);
+    border-color: #dcebf0;
+
+    --background-base-lowest: var(--sk-side);
+    --background-base-lower: var(--sk-side);
+    --background-base-low: var(--sk-side);
+    --background-gradient-lowest: var(--sk-side);
+}
+#app-mount [class*="members_"] h3 {
+    color: var(--sk-gray);
+    font: 13px var(--sk-font);
+}
+
+#app-mount [class*="members_"] [class*="username_"] {
+    color: var(--sk-text) !important;
+    background: none !important;
+    -webkit-text-fill-color: currentcolor;
+    font: 14px var(--sk-font);
+}
+
+#app-mount
+    [class*="members_"]
+    :is(
+        [class*="nameplate"],
+        [class*="clanTag"],
+        [class*="chipletContainer"],
+        [class*="avatarDecoration_"]
+    ) {
+    display: none;
+}
+
+#app-mount main[class*="container_"]:has([class*="peopleColumn_"]) > section {
+    height: 81px;
+    padding-inline: 24px;
+    background: #fff;
+    border-bottom: 1px solid var(--sk-line);
+}
+
+#app-mount [class*="peopleColumn_"],
+#app-mount [class*="nowPlayingColumn_"],
+#app-mount [class*="nowPlayingColumn_"] aside {
+    background: #fff;
+    font-family: var(--sk-font);
+}
+
+#app-mount main:has(> * > [class*="peopleColumn_"]) > section [class*="upperContainer_"] {
+    height: 80px;
+}
+#app-mount
+    main:has(> * > [class*="peopleColumn_"])
+    > section
+    :is([class*="iconWrapper_"], [class*="divider_"], [class*="dot_"]) {
+    display: none;
+}
+#app-mount main:has(> * > [class*="peopleColumn_"]) > section [class*="titleWrapper_"] * {
+    color: var(--sk-text);
+    font: 300 24px/32px var(--sk-light);
+}
+#app-mount main:has(> * > [class*="peopleColumn_"]) > section [class*="tabBar_"] {
+    gap: 16px;
+    margin-inline-start: 32px;
+}
+
+#app-mount main:has(> * > [class*="peopleColumn_"]) > section [role="tab"] {
+    min-width: 0;
+    margin: 0;
+    padding: 4px 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    color: var(--sk-text);
+    font: 14px var(--sk-font);
+    text-transform: uppercase;
+}
+
+#app-mount main:has(> * > [class*="peopleColumn_"]) > section [role="tab"] * {
+    color: inherit;
+    font: inherit;
+}
+#app-mount
+    main:has(> * > [class*="peopleColumn_"])
+    > section
+    [role="tab"]:is([aria-selected="true"], :hover) {
+    color: var(--sk-link);
+    box-shadow: 0 2px var(--sk-blue);
+}
+
+#app-mount [class*="peopleColumn_"] [class*="searchBar_"] * {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+#app-mount [class*="peopleColumn_"] {
+    --icon-default: var(--sk-blue);
+    --interactive-icon-default: var(--sk-blue);
+    --interactive-text-default: var(--sk-blue);
+}
+
+#app-mount [class*="peopleColumn_"] [class*="searchBar_"] > * {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #cfe3ea;
+    border-radius: 0;
+}
+
+#app-mount [class*="peopleColumn_"] [class*="avatarDecoration_"] {
+    display: none;
+}
+#app-mount [class*="nowPlayingColumn_"] h2 {
+    font: 300 20px var(--sk-light);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #vc-skype-send button,
+    #app-mount main form [class*="attachButton_"][role="button"],
+    #vc-skype-header ~ section [class*="toolbar_"] > [class*="iconWrapper_"] {
+        transition: scale 150ms ease-out;
+    }
+
+    #vc-skype-send button:active,
+    #app-mount main form [class*="attachButton_"][role="button"]:active,
+    #vc-skype-header ~ section [class*="toolbar_"] > [class*="iconWrapper_"]:active {
+        scale: 0.96;
+    }
 }
