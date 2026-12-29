@@ -1,0 +1,270 @@
+/* Scope the desktop palette to the main window so floating dialogs keep their own theme. */
+#app-mount [class*="base_"]:has([class*="sidebarList_"]) {
+    --font-primary: "Segoe UI", Tahoma, "Liberation Sans", sans-serif;
+    --font-display: var(--font-primary);
+    --background-base-lowest: #fff;
+    --background-base-lower: #e9f7fc;
+    --background-base-low: #fff;
+    --background-surface-high: #f2f9fc;
+    --background-surface-higher: #e6f4fa;
+    --background-surface-highest: #fff;
+    --background-mod-subtle: #e7f6fd;
+    --background-mod-normal: #cef0ff;
+    --background-mod-strong: #b7eaff;
+    --background-message-hover: #f8fcfe;
+    --background-primary: #fff;
+    --background-secondary: #eef9fd;
+    --background-tertiary: #d9f2fc;
+    --channeltextarea-background: #fff;
+    --chat-background-default: #fff;
+    --chat-text-muted: #637786;
+    --text-default: #243744;
+    --text-normal: #243744;
+    --text-strong: #132b39;
+    --text-muted: #5d707b;
+    --text-link: #0077ad;
+    --header-primary: #172d3a;
+    --header-secondary: #587281;
+    --channels-default: #324953;
+    --channel-icon: #4388a8;
+    --interactive-normal: #345b70;
+    --interactive-hover: #0075a7;
+    --interactive-active: #005981;
+    --interactive-muted: #718693;
+    --icon-default: #3d738c;
+    --icon-muted: #597687;
+    --icon-strong: #06688e;
+    --border-muted: #dbeaf0;
+    --border-subtle: #c8e2ec;
+    --app-frame-border: #badce9;
+    --brand-500: #008fcb;
+    font-family: var(--font-primary);
+    background: white;
+    color: var(--text-default);
+}
+
+#app-mount [class*="base_"] > [class*="bar_"] {
+    background: linear-gradient(#f8fcfe, #e4eef4);
+    border-bottom: 1px solid #b8d7e5;
+    color: #284754;
+}
+
+#app-mount [class*="guilds_"] {
+    background: linear-gradient(#00aff0, #008bc4);
+    --background-base-lowest: transparent;
+    --background-base-lower: transparent;
+    --background-surface-higher: #fff;
+}
+
+#app-mount [class*="sidebarList_"],
+#app-mount [class*="sidebarList_"] :is([class*="privateChannels_"], #channels, [class*="scroller_"]),
+#app-mount [class*="membersWrap_"] {
+    background: #f3faff;
+    border-radius: 0;
+}
+
+#app-mount [class*="sidebarList_"] {
+    border-inline-end: 1px solid #b5ddeb;
+    --background-base-low: #f3faff;
+    --background-base-lower: #f3faff;
+    --background-base-lowest: #f3faff;
+}
+
+#app-mount [class*="panels_"] {
+    background: #e3f5fd;
+    border: 1px solid #b3dbea;
+    border-radius: 3px;
+}
+
+#vc-classic-skype {
+    flex: none;
+    background: linear-gradient(#00aff0, #00a1df);
+    font: 14px/1.35 "Segoe UI", "Liberation Sans", sans-serif;
+}
+
+#vc-classic-skype button {
+    background: transparent;
+    font: inherit;
+    color: white;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+#vc-classic-skype .sk-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    width: 100%;
+    text-align: start;
+}
+
+#vc-classic-skype img {
+    border: 2px solid white;
+    border-radius: 5px;
+    background: #d7f5ff;
+}
+
+#vc-classic-skype span { min-width: 0; }
+
+#vc-classic-skype strong {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+#vc-classic-skype small {
+    font-size: 13px;
+    text-transform: capitalize;
+}
+
+#vc-classic-skype small::before {
+    content: "";
+    display: inline-block;
+    margin-inline-end: 5px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: #72c900;
+    vertical-align: -2px;
+}
+
+#vc-classic-skype[data-status="idle"] small::before { background: #ffb900; }
+#vc-classic-skype[data-status="dnd"] small::before { background: #ec4635; }
+#vc-classic-skype:is([data-status="offline"], [data-status="invisible"]) small::before { background: #a3b7be; }
+#vc-classic-skype nav { display: flex; background: #d9f3ff; }
+#vc-classic-skype nav button {
+    flex: 1;
+    color: #006e9c;
+    padding: 9px 0;
+    border: 1px solid #b3e2f4;
+}
+
+#vc-classic-skype button:hover { background: #ffffff30; }
+#vc-classic-skype nav button:hover { background: white; }
+#vc-classic-skype button:focus-visible { outline: 2px solid #003f63; outline-offset: -3px; }
+
+#app-mount [class*="sidebarList_"] [class*="selected_"] > [class*="link_"],
+#app-mount [class*="sidebarList_"] [aria-selected="true"] {
+    background: #c2edff;
+    border-radius: 2px;
+}
+
+#app-mount [class*="chat_"] [class*="title_"]:has([class*="toolbar_"]) {
+    background: linear-gradient(white, #f2faff);
+    border-bottom: 1px solid #c2e0eb;
+    min-height: 62px;
+    box-shadow: none;
+}
+
+#app-mount [class*="chat_"] [class*="toolbar_"] [role="button"]:is([aria-label*="Call"], [aria-label*="Video"]) {
+    background: #00a8e8;
+    border-radius: 50%;
+    padding: 7px;
+    color: white;
+    --interactive-normal: white;
+    --icon-default: white;
+}
+
+#app-mount [class*="chatContent_"] { background: white; }
+#app-mount [id^="chat-messages-"] [class*="username_"] {
+    color: #007aaa !important;
+    font: 600 14px/1.4 var(--font-primary);
+}
+
+#app-mount [id^="chat-messages-"] [class*="timestamp_"] {
+    color: #60747d;
+    font-size: 12px;
+}
+
+/* Leave compact mode, system notices, and attachment-only rows in their native flow. */
+#app-mount [id^="chat-messages-"] [class*="cozy_"] {
+    --sk-bubble: #f0f3f5;
+}
+
+#app-mount [id^="chat-messages-"] [data-is-self="true"],
+#app-mount [id^="chat-messages-"][data-is-self="true"] [class*="cozy_"] { --sk-bubble: #dcf4ff; }
+
+#app-mount [id^="chat-messages-"] [class*="cozy_"]:not([class*="isSystemMessage_"]) [id^="message-content-"]:not(:empty) {
+    display: block;
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: min(85%, 48rem);
+    margin: 2px 0;
+    padding: 8px 13px;
+    border-radius: 5px;
+    background: var(--sk-bubble);
+    color: #222f36;
+    font: 15px/1.45 var(--font-primary);
+    overflow-wrap: anywhere;
+}
+
+#app-mount [id^="chat-messages-"] [class*="cozy_"] [class*="contents_"]:has(> h3) > [id^="message-content-"]:not(:empty)::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -8px;
+    top: 8px;
+    border-block: 7px solid transparent;
+    border-inline-end: 9px solid var(--sk-bubble);
+}
+
+#app-mount [class*="chatContent_"] [class*="channelTextArea_"] {
+    border: 1px solid #98cfe8;
+    border-radius: 4px;
+    background: white;
+    box-shadow: inset 0 1px 3px #007bab10;
+}
+
+#app-mount [class*="chatContent_"] [class*="channelTextArea_"]:focus-within {
+    border-color: #00aff0;
+    box-shadow: 0 0 0 1px #00aff0;
+}
+
+#app-mount [class*="channelTextArea_"] [class*="scrollableContainer_"] {
+    background: transparent;
+    min-height: 64px;
+}
+
+@media (max-height: 600px) {
+    #vc-classic-skype .sk-profile { display: none; }
+}
+
+/* Discord applies its own dark-mode colors directly to these labels. */
+#app-mount [class*="sidebarList_"] :is([class*="name_"], [class*="defaultColor_"]),
+#app-mount [class*="panels_"] :is([class*="title_"], [class*="animatedText_"], [class*="hovered_"]),
+#app-mount [class*="chat_"] [class*="upperContainer_"] h1 {
+    color: #28516a;
+}
+
+#app-mount [class*="sidebarList_"] [class*="modeUnread_"] [class*="name_"] {
+    color: #006296;
+    font-weight: 700;
+}
+
+#app-mount [class*="sidebarList_"] [class*="link_"][aria-current="page"] {
+    background: #c2edff;
+    border-radius: 2px;
+}
+
+#app-mount [class*="sidebarList_"] [aria-current="page"] [class*="name_"] {
+    color: #00527e;
+}
+
+#app-mount [class*="chat_"] [class*="upperContainer_"] [class*="children_"]::after {
+    background: linear-gradient(to right, transparent, #f6fcff);
+}
+
+#app-mount [class*="sidebarList_"] :is(header, [class*="link_"]) svg,
+#app-mount [class*="upperContainer_"] [class*="icon_"] {
+    color: #377899;
+}
+
+#app-mount [class*="chatContent_"] [class*="cozy_"] [class*="contents_"] > [id^="message-content-"]:not(:empty) {
+    overflow: visible;
+    position: relative;
+}
