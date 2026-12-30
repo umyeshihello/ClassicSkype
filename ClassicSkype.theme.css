@@ -1,0 +1,2747 @@
+/**
+ * @name ClassicSkype
+ * @author umyeshihello
+ * @description Skype 7 for Windows: blue window frame, contact list with tabs, round call buttons and blue chat bubbles.
+ * @version 1.2.0
+ * @license GPL-3.0-or-later
+ * @source https://github.com/umyeshihello/ClassicSkype
+ * @website https://github.com/umyeshihello/ClassicSkype
+ */
+
+/*
+ * To put your own messages on the right, also turn on Vencord's built-in "ThemeAttributes" plugin.
+ *
+ * Colors and measurements follow Skype 7.0 for Windows:
+ * sidebar #f3fcfe, selection #c7edfc, received #c7edfc, sent #e5f7fd, accent #00aff0.
+ */
+
+:root {
+    /* Options. To change one, copy the line into QuickCSS inside :root { } and edit it there. */
+    --sk-title: "Skype™";
+    --sk-menus: "Skype Contacts Conversation Call View Tools Help"; /* decorative */
+    --sk-frame: 8px; /* 0px removes the blue border */
+
+    --sk-blue: #00aff0;
+    --sk-link: #0095cc;
+    --sk-side: #f3fcfe;
+    --sk-selected: #c7edfc;
+    --sk-sent: #e5f7fd;
+    --sk-text: #333;
+    --sk-gray: #777;
+    --sk-time: #9cc3d5;
+    --sk-line: #e2e8ea;
+    --sk-ring: #0078a8;
+    --sk-window: #6cadf6;
+    --sk-font: "Segoe UI", "ClassicSkype UI", tahoma, sans-serif;
+    --sk-light: "Segoe UI Light", "ClassicSkype UI", "Segoe UI", sans-serif;
+}
+
+/* ---------- Discord's own light palette, so dark-mode accounts don't have to switch ---------- */
+
+html.theme-dark.theme-dark,
+html.theme-dark .theme-dark:not(.custom-user-profile-theme, .custom-user-profile-theme *, [class*="callContainer_"], [class*="callContainer_"] *) {
+    --__spoiler-background-color--hidden: #8f8f96;
+    --__spoiler-background-color--hidden--hover: #70707a;
+    --ansi-blue: #388aeb;
+    --ansi-bright-blue: #5966f2;
+    --ansi-bright-cyan: #007882;
+    --ansi-bright-green: #108f4d;
+    --ansi-bright-magenta: #b3269c;
+    --ansi-bright-red: #c92b38;
+    --ansi-bright-yellow: #db6e00;
+    --ansi-cyan: #0099a3;
+    --ansi-green: #389c5c;
+    --ansi-magenta: #e345ba;
+    --ansi-red: #e85959;
+    --ansi-yellow: #bf7500;
+    --app-frame-background: #e8e8eb;
+    --app-frame-border: hsla(240,4%,61%,.28);
+    --background-accent: #6e7078;
+    --background-base-low: #fafafa;
+    --background-base-lower: #fafafa;
+    --background-base-lowest: #f2f2f5;
+    --background-code: rgba(89,102,242,.04);
+    --background-mod-strong: hsla(240,4%,61%,.24);
+    --background-scrim: rgba(0,0,0,.52);
+    --background-secondary-alt: #ebedf0;
+    --background-surface-high: #fff;
+    --background-surface-higher: #fff;
+    --background-surface-highest: #fff;
+    --background-tile-gradient-pink-end: rgba(252,153,232,.3);
+    --background-tile-gradient-pink-start: rgba(250,230,255,.3);
+    --badge-common-text: #5e616b;
+    --badge-epic-text: #612bb0;
+    --badge-expressive-background: #5966f2;
+    --badge-expressive-border: #5966f2;
+    --badge-expressive-text: #fff;
+    --badge-inverted-background: #000;
+    --badge-inverted-border: #000;
+    --badge-inverted-text: #fff;
+    --badge-mythic-text: #f25e0c;
+    --badge-rare-text: #2e36ad;
+    --badge-secondary-text: #29292e;
+    --bg-surface-raised: #fff;
+    --border-feedback-critical: #ba2633;
+    --border-feedback-positive: #01703b;
+    --border-feedback-warning: #945400;
+    --border-focus: #408fed;
+    --border-muted: hsla(240,4%,61%,.2);
+    --border-normal: hsla(240,4%,61%,.4);
+    --border-strong: hsla(240,4%,61%,.52);
+    --border-subtle: hsla(240,4%,61%,.28);
+    --brightness: calc(0.5 + 1*0.5);
+    --button-outline-primary-text: #000;
+    --card-background-default: #fff;
+    --card-border-default: hsla(240,4%,61%,.28);
+    --card-primary-pressed-bg: #ebedf0;
+    --channel-icon: #666670;
+    --channel-text-area-placeholder: #80858f;
+    --channels-default: #666670;
+    --channeltextarea-background: #ebedf0;
+    --chart-categorical-1: #5966f2;
+    --chat-background-default: #fff;
+    --chat-text-muted: #70707a;
+    --checkbox-background-default: rgba(0,0,0,.04);
+    --checkbox-background-hover: rgba(0,0,0,.04);
+    --checkbox-border-default: #85858c;
+    --checkbox-border-hover: #5c5c66;
+    --checkbox-border-selected-default: hsla(240,4%,61%,.28);
+    --checkbox-border-selected-hover: hsla(240,4%,61%,.28);
+    --control-brand-foreground: #5966f2;
+    --control-brand-foreground-new: #5966f2;
+    --control-critical-secondary-background-active: hsla(240,4%,61%,.24);
+    --control-critical-secondary-border-active: hsla(240,4%,61%,.2);
+    --control-critical-secondary-border-default: hsla(240,4%,61%,.2);
+    --control-critical-secondary-border-hover: hsla(240,4%,61%,.2);
+    --control-critical-secondary-text-active: #ba2633;
+    --control-critical-secondary-text-default: #ba2633;
+    --control-critical-secondary-text-hover: #ba2633;
+    --control-expressive-background-active: #3b47a3;
+    --control-expressive-background-default: #5966f2;
+    --control-expressive-background-hover: #4552ba;
+    --control-expressive-text-active: #fff;
+    --control-expressive-text-default: #fff;
+    --control-expressive-text-hover: #fff;
+    --control-icon-only-background-active: hsla(240,4%,61%,.24);
+    --control-icon-only-border-active: hsla(240,4%,61%,.2);
+    --control-icon-only-border-hover: hsla(240,4%,61%,.2);
+    --control-icon-only-icon-active: #29292e;
+    --control-icon-only-icon-default: #595963;
+    --control-icon-only-icon-hover: #29292e;
+    --control-overlay-primary-border-active: hsla(0,0%,100%,.08);
+    --control-overlay-primary-border-default: hsla(0,0%,100%,.08);
+    --control-overlay-primary-border-hover: hsla(0,0%,100%,.08);
+    --control-overlay-secondary-border-active: hsla(240,4%,61%,.2);
+    --control-overlay-secondary-border-default: hsla(240,4%,61%,.2);
+    --control-overlay-secondary-border-hover: hsla(240,4%,61%,.2);
+    --control-secondary-background-active: hsla(240,4%,61%,.24);
+    --control-secondary-border-active: hsla(240,4%,61%,.2);
+    --control-secondary-border-default: hsla(240,4%,61%,.2);
+    --control-secondary-border-hover: hsla(240,4%,61%,.2);
+    --control-secondary-text-active: #29292e;
+    --control-secondary-text-default: #29292e;
+    --control-secondary-text-hover: #29292e;
+    --creator-revenue-progress-bar: #2eb0c9;
+    --custom-channel-members-bg: #fafafa;
+    --custom-premium-reward-gradient-fill-opacity: 0.25;
+    --custom-premium-reward-gradient-glow-opacity: 0.25;
+    --expressive-gradient-blue-end: rgba(161,168,250,.8);
+    --expressive-gradient-blue-start: rgba(230,232,255,.8);
+    --expressive-gradient-green-end: rgba(138,247,181,.8);
+    --expressive-gradient-green-start: rgba(230,255,240,.8);
+    --expressive-gradient-nitro-green-end: rgba(89,102,242,.9);
+    --expressive-gradient-nitro-green-start: rgba(230,255,240,.9);
+    --expressive-gradient-nitro-pink-end: rgba(89,102,242,.9);
+    --expressive-gradient-nitro-pink-start: rgba(252,153,232,.9);
+    --expressive-gradient-pink-end: rgba(252,153,232,.8);
+    --expressive-gradient-pink-start: rgba(250,230,255,.8);
+    --expressive-gradient-purple-end: rgba(201,158,250,.8);
+    --expressive-gradient-purple-start: rgba(242,230,255,.8);
+    --font-weight-semibold-1x-light-theme: 600;
+    --global-banner-nitro-end: #a1a8fa;
+    --global-banner-nitro-icon: #000;
+    --global-banner-nitro-middle: #96abff;
+    --global-banner-nitro-start: #ffa3e8;
+    --global-banner-nitro-text: #000;
+    --gradient-progress-pill-background: #bfbfc2;
+    --home-background: #fafafa;
+    --icon-brand: #525ee0;
+    --icon-default: #2e2e33;
+    --icon-feedback-critical: #ba2633;
+    --icon-feedback-info: #0361bd;
+    --icon-feedback-positive: #01703b;
+    --icon-feedback-warning: #945400;
+    --icon-invert: #fff;
+    --icon-muted: #6b6e75;
+    --icon-status-online: #01783d;
+    --icon-strong: #29292e;
+    --icon-subtle: #595963;
+    --icon-voice-connected: #01783d;
+    --inlinenotice-border-critical: rgba(209,46,56,.6);
+    --inlinenotice-border-info: rgba(0,115,227,.6);
+    --inlinenotice-border-positive: rgba(0,133,69,.6);
+    --inlinenotice-border-warning: rgba(247,163,0,.36);
+    --input-background-default: rgba(0,0,0,.02);
+    --input-border-default: hsla(240,4%,61%,.4);
+    --input-border-error-default: #ba2633;
+    --input-border-hover: hsla(240,4%,61%,.4);
+    --input-border-readonly: rgba(0,0,0,.04);
+    --input-placeholder-text-default: #696b73;
+    --input-text-default: #2e2e33;
+    --input-text-error-default: #2e2e33;
+    --interactive-background-selected: hsla(240,4%,61%,.24);
+    --interactive-icon-active: #29292e;
+    --interactive-icon-default: #595963;
+    --interactive-icon-hover: #29292e;
+    --interactive-muted: #c4c9cf;
+    --interactive-text-active: #29292e;
+    --interactive-text-default: #595963;
+    --interactive-text-hover: #29292e;
+    --legacy-elevation-border: 0 0 0 1px hsl(330 100 71%/0.3);
+    --legacy-elevation-low: 0 1px 5px hotpink;
+    --logo-primary: #5966f2;
+    --mention-foreground: #2e3d87;
+    --message-automod-background-default: rgba(242,64,66,.05);
+    --message-highlight-background-hover: rgba(89,102,242,.2);
+    --message-mentioned-background-hover: rgba(247,163,0,.12);
+    --modal-background: #fff;
+    --modal-footer-background: #fff;
+    --notice-background-critical: #ffdede;
+    --notice-background-info: #e6f0ff;
+    --notice-background-positive: #c7ffd9;
+    --notice-background-warning: #ffe8cf;
+    --notice-text-critical: #690917;
+    --notice-text-info: #003873;
+    --notice-text-positive: #00451f;
+    --notice-text-warning: #5e2600;
+    --panel-bg: #fafafa;
+    --polls-normal-image-background: #fff;
+    --polls-victor-fill: rgba(36,148,79,.2);
+    --premium-nitro-pink-text: #c738a3;
+    --progressbar-track-background: hsla(240,4%,61%,.24);
+    --radio-background-default: hsla(240,4%,61%,.04);
+    --radio-background-hover: hsla(240,4%,61%,.04);
+    --radio-border-default: #85858c;
+    --radio-border-hover: #5c5c66;
+    --radio-border-selected-default: hsla(240,4%,61%,.28);
+    --radio-border-selected-hover: hsla(240,4%,61%,.28);
+    --reaction-background-active: hsla(240,4%,61%,.24);
+    --reaction-border-active: hsla(240,4%,61%,.52);
+    --reaction-border-hover: hsla(240,4%,61%,.2);
+    --reaction-text-active: #29292e;
+    --reaction-text-default: #595963;
+    --reaction-text-hover: #29292e;
+    --reaction-text-reacted-default: #263378;
+    --scrollbar-auto-scrollbar-color-thumb: #878a91;
+    --scrollbar-auto-scrollbar-color-track: #f0f0f2;
+    --scrollbar-auto-thumb: #8f8f96;
+    --scrollbar-thin-thumb: #8c8c94;
+    --shadow-border: 0 0 0 1px hsl(none 0% 0%/0.08);
+    --shadow-high: 0 12px 36px 0 hsl(none 0% 0%/0.12);
+    --shadow-high-filter: drop-shadow(0 12px 36px hsl(none 0% 0%/0.12));
+    --shadow-ledge: 0 2px 0 0 hsl(none 0% 0%/0.03),0 1.5px 0 0 hsl(none 0% 0%/0.03),0 1px 0 0 hsl(none 0% 0%/0.08);
+    --shadow-low: 0 1px 4px 0 hsl(none 0% 0%/0.08);
+    --shadow-low-filter: drop-shadow(0 1px 4px hsl(none 0% 0%/0.08));
+    --shadow-low-hover: 0 4px 8px 0 hsl(none 0% 0%/0.08);
+    --shadow-medium: 0 4px 8px 0 hsl(none 0% 0%/0.08);
+    --shadow-medium-filter: drop-shadow(0 4px 8px hsl(none 0% 0%/0.08));
+    --slider-track-background: #c4c7c9;
+    --spine-default: #c4c7c9;
+    --spoiler-hidden-background: #8f8f96;
+    --spoiler-hidden-background-hover: #70707a;
+    --status-danger: #d9383d;
+    --status-positive: #24944f;
+    --status-warning: #b07515;
+    --status-warning-background: #b07515;
+    --status-warning-text: #fff;
+    --tabs-indicator-default: #525ee0;
+    --tabs-indicator-overlay: #29292e;
+    --text-brand: #525ee0;
+    --text-code: #36383d;
+    --text-code-addition: #005e30;
+    --text-code-attribute: #0159ab;
+    --text-code-builtin: #874700;
+    --text-code-bullet: #0159ab;
+    --text-code-comment: #696b73;
+    --text-code-decorator: #874700;
+    --text-code-deletion: #9e1f29;
+    --text-code-error: #a8242e;
+    --text-code-escape: #9c267d;
+    --text-code-keyword: #a8242e;
+    --text-code-link: #0159ab;
+    --text-code-namespace: #0159ab;
+    --text-code-number: #963b03;
+    --text-code-operator: #961c29;
+    --text-code-property: #00636e;
+    --text-code-regexp: #063;
+    --text-code-section: #a8242e;
+    --text-code-string: #063;
+    --text-code-tag: #9c267d;
+    --text-code-title: #404fb0;
+    --text-code-type: #9c267d;
+    --text-code-variable: #36383d;
+    --text-default: #2e2e33;
+    --text-feedback-critical: #ba2633;
+    --text-feedback-positive: #01703b;
+    --text-feedback-warning: #945400;
+    --text-invert: #fff;
+    --text-link: #006ed4;
+    --text-muted: #6b6e75;
+    --text-status-offline: #5e616b;
+    --text-status-online: #01783d;
+    --text-strong: #29292e;
+    --text-subtle: #595963;
+    --text-voice-connected: #01783d;
+    --textbox-markdown-syntax: #40424a;
+    --toast-critical-background: rgba(209,46,56,.12);
+    --toast-success-background: rgba(0,133,69,.12);
+    --togglebutton-background-selected-active: hsla(240,4%,61%,.24);
+    --togglebutton-critical-icon-active: #d12e38;
+    --togglebutton-critical-icon-default: #2e2e33;
+    --togglebutton-critical-icon-hover: #2e2e33;
+    --togglebutton-critical-icon-selected: #d12e38;
+    --togglebutton-critical-icon-selected-hover: #d12e38;
+    --togglebutton-icon-active: #2e2e33;
+    --togglebutton-icon-default: #2e2e33;
+    --togglebutton-icon-hover: #2e2e33;
+    --togglebutton-icon-only-icon-active: #29292e;
+    --togglebutton-icon-only-icon-default: #2e2e33;
+    --togglebutton-icon-only-icon-hover: #29292e;
+    --togglebutton-icon-only-icon-selected: #29292e;
+    --togglebutton-icon-only-icon-selected-hover: #29292e;
+    --togglebutton-icon-selected: #29292e;
+    --togglebutton-icon-selected-hover: #29292e;
+    --user-profile-activity-toolbar-background: #fff;
+    --user-profile-border: hsla(240,4%,61%,.28);
+    --user-profile-note-background-focus: #f2f2f5;
+    --user-profile-overlay-background: #fff;
+    --user-profile-toolbar-background: #fff;
+    --user-profile-toolbar-border: hsla(240,4%,61%,.2);
+}
+
+/* ---------- Colors ---------- */
+
+:is(html.theme-light.theme-light, html.theme-dark.theme-dark),
+:is(html.theme-light, html.theme-dark) .theme-light,
+html.theme-dark .theme-dark:not(.custom-user-profile-theme, .custom-user-profile-theme *, [class*="callContainer_"], [class*="callContainer_"] *) {
+    color-scheme: light;
+    --font-primary: var(--sk-font);
+    --font-display: var(--sk-font);
+    --background-base-lowest: #fff;
+    --background-base-lower: #fff;
+    --background-base-low: #fff;
+    --background-surface-high: #fff;
+    --background-surface-higher: #fff;
+    --background-surface-highest: #fff;
+    --background-mod-subtle: #eef9fd;
+    --background-mod-normal: #dff4fc;
+    --background-mod-strong: var(--sk-selected);
+    --background-brand: var(--sk-blue);
+    --background-gradient-lowest: #fff;
+    --chat-background-default: #fff;
+    --channel-background-default: #fff;
+    --channeltextarea-background: #fff;
+    --message-background-hover: transparent;
+    --message-mentioned-background-default: transparent;
+    --message-mentioned-background-hover: transparent;
+    --text-default: var(--sk-text);
+    --text-strong: #222;
+    --text-subtle: #555;
+    --text-muted: var(--sk-gray);
+    --text-link: var(--sk-link);
+    --text-brand: var(--sk-link);
+    --channels-default: var(--sk-text);
+    --channel-icon: var(--sk-blue);
+    --icon-default: var(--sk-link);
+    --icon-subtle: var(--sk-link);
+    --icon-brand: var(--sk-blue);
+    --mention-background: transparent;
+    --mention-foreground: #0078a8;
+    --border-focus: var(--sk-ring);
+    --border-subtle: var(--sk-line);
+    --border-muted: var(--sk-line);
+    --app-frame-border: var(--sk-line);
+    --control-primary-background-default: var(--sk-blue);
+    --control-primary-background-hover: #009cd8;
+    --control-primary-background-active: #0086bb;
+    --control-primary-border-default: transparent;
+    --interactive-background-selected: var(--sk-selected);
+    --interactive-background-hover: #e3f6fd;
+    --interactive-text-default: #444;
+    --interactive-text-hover: #222;
+    --interactive-text-active: #222;
+    --input-border-default: #a5d9ee;
+    --input-border-active: var(--sk-blue);
+}
+
+/* ---------- Leftovers of the dark theme ---------- */
+
+/* The plugin switches Discord to its light theme. CSS cannot, so parts that Discord colors separately are repainted. */
+html.theme-dark .path3_3H5mjG {
+    opacity: 0.3;
+}
+html.theme-dark .betaTag_Gl3WZ2 {
+    color: rgb(255, 255, 255);
+    background-color: rgba(0, 0, 0, 0);
+    background-image: linear-gradient(to right, rgb(255, 105, 180), rgb(255, 105, 180), rgb(255, 105, 180));
+}
+html.theme-dark .popoutContent_Gl3WZ2,
+html.theme-dark .popoutLoader_Gl3WZ2,
+html.theme-dark .popoutContent_pWj3yQ,
+html.theme-dark .popoutLoader_pWj3yQ {
+    background-color: rgb(255, 255, 255);
+    box-shadow: hsl(none 0% 0% / 0.08) 0px 0px 0px 1px, hsl(none 0% 0% / 0.12) 0px 12px 36px 0px;
+}
+html.theme-dark .markup_ku1OHH,
+html.theme-dark .textArea_2x8-Qn,
+html.theme-dark .embedAuthorName_XyW1ZT,
+html.theme-dark .embedDescription_XyW1ZT,
+html.theme-dark .embedFooterText_XyW1ZT,
+html.theme-dark .embedProvider_XyW1ZT,
+html.theme-dark .filename_-9z-XO,
+html.theme-dark .labelSelected_ac78AK,
+html.theme-dark .description_ac78AK,
+html.theme-dark .ephemeralMessage_fipv3s,
+html.theme-dark .content_bLMKT5,
+html.theme-dark .timestamp_bLMKT5,
+html.theme-dark .operations_h_zE4S {
+    font-weight: 500;
+}
+html.theme-dark .disabledButtonOverride_TF1qYB,
+html.theme-dark .spinnerItem_1TNd4r,
+html.theme-dark .footer_E4U_PW,
+html.theme-dark .headerExpanded_LajYMK,
+html.theme-dark .safetyTable_l1jyxT {
+    background-color: rgb(255, 105, 180);
+}
+html.theme-dark .username_2i8Bfm,
+html.theme-dark .embedFieldName_XyW1ZT {
+    font-weight: 600;
+}
+html.theme-dark .isUnsupported_2i8Bfm,
+html.theme-dark .cancelButton_HMJaME,
+html.theme-dark .sparkle_EvfO72,
+html.theme-dark .bodyButtonColor_eJTan7,
+html.theme-dark .gameName_Jr2nWU,
+html.theme-dark .premiumTerms_Jr2nWU,
+html.theme-dark .rate_YmgG4G,
+html.theme-dark .markdown_etRqFz {
+    color: rgb(0, 0, 0);
+}
+html.theme-dark .container_86es0b,
+html.theme-dark .member_86es0b,
+html.theme-dark .progressBarInactive_xZJtlG,
+html.theme-dark .premiumTrialBadge_gLFXov,
+html.theme-dark .staticToolbar_hPmUPu,
+html.theme-dark .modal_sg1OPw,
+html.theme-dark .opaqueBackground__15efM,
+html.theme-dark .container_cxf5TV,
+html.theme-dark .iconMask_hYPoP0,
+html.theme-dark .innerWrapper_9n0AUP,
+html.theme-dark .icon__MKscm,
+html.theme-dark .container_XZfC2c {
+    background-color: rgb(255, 255, 255);
+}
+html.theme-dark .conflictButton_yu1aEm,
+html.theme-dark .divider_7un0DK,
+html.theme-dark .divider__jqGYN,
+html.theme-dark .errorDetails_l2fz5u {
+    border-color: rgba(255, 107, 181, 0.6);
+}
+html.theme-dark .guildIcon_mQ3T6n,
+html.theme-dark .guildIcon_RcIw1d,
+html.theme-dark .guildIcon__zrNpV,
+html.theme-dark .gameImageBorder_gvfMl6 {
+    border-color: rgba(0, 0, 0, 0.1);
+}
+html.theme-dark .guildName_mQ3T6n,
+html.theme-dark .guildStatusCopy_mQ3T6n,
+html.theme-dark .title_RL7BaR,
+html.theme-dark .badge_cCA_BL,
+html.theme-dark .applicationName_30W6Js,
+html.theme-dark .message_aTnRjo {
+    color: rgb(51, 51, 51);
+}
+html.theme-dark .guildBoostCountCurrentUser_mQ3T6n {
+    color: rgb(119, 119, 119);
+    opacity: 1;
+}
+html.theme-dark .closeButton_0jpYct {
+    background-color: rgba(0, 0, 0, 0.08);
+}
+html.theme-dark .headerGradient_0jpYct {
+    background-image: radial-gradient(100% 70% at 50% 0px, rgba(209, 153, 237, 0.5) 0px, rgba(176, 126, 209, 0.25) 50%, rgba(0, 0, 0, 0) 80%), none;
+}
+html.theme-dark .gemContainerLevel1_xZJtlG {
+    background-color: rgb(255, 255, 255);
+    border-color: rgb(216, 214, 222);
+}
+html.theme-dark .gemContainerLevel2_xZJtlG {
+    background-color: rgb(255, 255, 255);
+    border-color: rgb(212, 209, 220);
+}
+html.theme-dark .gemContainerLevel3_xZJtlG {
+    background-color: rgb(255, 255, 255);
+    border-color: rgb(213, 210, 220);
+}
+html.theme-dark .boostsBadge_xZJtlG,
+html.theme-dark .cardTitleInactive_xZJtlG,
+html.theme-dark .perkRowInactive_xZJtlG,
+html.theme-dark .andMoreText_xZJtlG,
+html.theme-dark .subheading_RL7BaR,
+html.theme-dark .description_RL7BaR,
+html.theme-dark .badgeText_RL7BaR {
+    color: rgb(119, 119, 119);
+}
+html.theme-dark .innerWrapper_RcIw1d {
+    background-color: rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+html.theme-dark .guildName_RcIw1d,
+html.theme-dark .giftCardButtonColor_20JRSQ,
+html.theme-dark .microphoneUnitRefreshIconWrapper_Ggksyu,
+html.theme-dark .closeLink_l2fz5u {
+    color: rgb(255, 105, 180);
+}
+html.theme-dark .nitro_n-yNGx {
+    background-image: linear-gradient(to right, rgb(255, 163, 232), rgb(150, 171, 255) 51.9%, rgb(161, 168, 250));
+}
+html.theme-dark .inputPrefix_b-mzk1,
+html.theme-dark .inputPrefix_vel7TH {
+    opacity: 1;
+}
+html.theme-dark .closeIconPlated_zln_tS,
+html.theme-dark .iconForeground_g6VwXp {
+    color: rgba(0, 0, 0, 0.9);
+}
+html.theme-dark .wrapper_gncONC,
+html.theme-dark .content_vYDVPJ {
+    background-color: rgb(238, 239, 241);
+}
+html.theme-dark .overlay_P1YEjQ {
+    border-color: rgb(226, 232, 234);
+}
+html.theme-dark .wrapper_fGpd5- {
+    color: rgb(153, 170, 181);
+}
+html.theme-dark .nitroTopDividerLower_KU0wA7,
+html.theme-dark .categorySectionNitroLocked_6c9R7U,
+html.theme-dark .sectionContainerNitroLockedBackground_-SUGNi,
+html.theme-dark .soundRowNitroLocked_-SUGNi,
+html.theme-dark .categorySectionNitroLocked_dCw_12,
+html.theme-dark .upsell_i5m8mF {
+    background-image: linear-gradient(90deg, color(srgb 0.988235 0.6 0.909804 / 0.360784), color(srgb 0.34902 0.4 0.94902 / 0.360784));
+}
+html.theme-dark .emojiLockIconContainer_JBR6wp,
+html.theme-dark .previewHover_1v6-1l,
+html.theme-dark .container_X-K6LS,
+html.theme-dark .previewHover_30W6Js {
+    background-color: rgba(255, 107, 181, 0.6);
+}
+html.theme-dark .stickerLocked_5z8c5P,
+html.theme-dark .backgroundImage_bYdsyQ {
+    opacity: 0.4;
+}
+html.theme-dark .burstGlowFill_vhuLMo,
+html.theme-dark .burstRing_vhuLMo,
+html.theme-dark .burstRingGlow_vhuLMo {
+    background-image: none;
+}
+html.theme-dark .optionPill_T14dfz {
+    background-color: rgb(255, 255, 255);
+    border-color: rgb(199, 237, 252);
+}
+html.theme-dark .altTag_sBdlOA,
+html.theme-dark .gifOptionIconAndLabel_ke_0G5 {
+    color: rgb(255, 255, 255);
+}
+html.theme-dark .video_XFAI1O {
+    box-shadow: rgba(255, 107, 181, 0.1) 0px 2px 10px 0px;
+}
+html.theme-dark .gradient_Lh6jXA {
+    background-image: radial-gradient(75% 75% at 0px 0px, rgba(159, 86, 242, 0.4) 0px, rgba(0, 0, 0, 0) 100%), radial-gradient(70% 50% at 100% 0px, rgba(222, 194, 252, 0.5) 0px, rgba(0, 0, 0, 0) 100%);
+}
+html.theme-dark .panelButtonShineWipe_IZv9tE {
+    background-image: linear-gradient(-45deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 0));
+}
+html.theme-dark .activeFractionalPremiumBannerContainer_y-bNoV,
+html.theme-dark .attributionBannerContainer_no5ycK {
+    background-image: linear-gradient(90deg, rgba(133, 71, 198, 0.4), rgba(184, 69, 193, 0.4) 50.24%, rgba(171, 93, 138, 0.4));
+}
+html.theme-dark .noProductsContainer_Kv5E8N {
+    background-color: rgba(152, 152, 160, 0.16);
+}
+html.theme-dark .placeholderUsername_PaSpLC {
+    background-color: rgb(170, 170, 178);
+}
+html.theme-dark .avatar_4ZmCSI,
+html.theme-dark .avatar_06M6oI {
+    background-color: rgb(168, 169, 170);
+}
+html.theme-dark .pillGradient_-PybZ8 {
+    background-image: linear-gradient(90deg, rgba(155, 29, 165, 0.1) 0px, rgba(30, 35, 83, 0.1) 120%), none;
+}
+html.theme-dark .avatarPreview_lmQhFf {
+    background-image: radial-gradient(120% 100% at 100% 50%, oklab(0.999994 0.0000455678 0.0000200868 / 0.55) 0px, oklab(0.999994 0.0000455678 0.0000200868 / 0.4) 40%, rgba(0, 0, 0, 0) 70%), linear-gradient(rgba(255, 255, 255, 0.8) 10%, rgb(200, 200, 200) 100%);
+}
+html.theme-dark .churnFooterClaimCTA_L38cWJ,
+html.theme-dark .churnFooterClaimCopy_L38cWJ {
+    color: rgb(180, 73, 182);
+}
+html.theme-dark .utilityButton_Bs1Jwb,
+html.theme-dark .utilButtonWrapper_CXA5dw {
+    background-color: rgba(255, 107, 181, 0.66);
+}
+html.theme-dark .guildShopEmbed_ePgMSx,
+html.theme-dark .imgContainer_79t9QM,
+html.theme-dark .rtcSim_FOCwq3 {
+    background-color: rgb(223, 244, 252);
+}
+html.theme-dark .headerGradient_44CjOo {
+    background-image: radial-gradient(100% 100% at 50% 0px, rgba(209, 153, 237, 0.5) 0px, rgba(176, 126, 209, 0.35) 70%, rgba(0, 0, 0, 0) 100%), none;
+}
+html.theme-dark .container_CXA5dw {
+    background-color: rgb(0, 0, 0);
+}
+html.theme-dark .countdownIcon_pWj3yQ {
+    color: rgb(255, 138, 0);
+}
+html.theme-dark .overflowRolesPopout_nie4FD,
+html.theme-dark .rolePills_uhMkuK {
+    color: rgba(255, 107, 181, 0.8);
+}
+html.theme-dark .scrollSeparator_lQvWfQ,
+html.theme-dark .headerSeparator_Hp7Rhb {
+    box-shadow: rgba(255, 107, 181, 0.3) 0px 1px 0px 0px;
+}
+html.theme-dark .noItemsIcon_4VCFtm,
+html.theme-dark .divider_Jr2nWU,
+html.theme-dark .noItemsIcon_NedsCW,
+html.theme-dark .gameImage_gvfMl6,
+html.theme-dark .previewNotice_DiVwOA {
+    background-color: rgba(0, 0, 0, 0);
+}
+html.theme-dark .topic_pVbL3l {
+    font-weight: 400;
+}
+html.theme-dark .image_oL7Q0k,
+html.theme-dark .image_POHM-Y {
+    background-image: linear-gradient(rgba(15, 16, 17, 0), rgba(15, 16, 17, 0.1));
+}
+html.theme-dark .bannedUser_zS9TPG {
+    box-shadow: rgba(255, 107, 181, 0.04) 0px 1px 0px 0px;
+}
+html.theme-dark .card_mWF9-i,
+html.theme-dark .card_oA3MHg,
+html.theme-dark .card_L02B3L {
+    border-color: rgb(255, 255, 255);
+}
+html.theme-dark .previewPlaceholder_LuYMto,
+html.theme-dark .primaryAssetBlur_ualTdV {
+    opacity: 0.5;
+}
+html.theme-dark .card_hYPoP0 {
+    box-shadow: rgba(255, 107, 181, 0.3) 0px 0px 0px 1px, rgb(255, 105, 180) 0px 4px 4px 0px;
+}
+html.theme-dark .giftCodeRow_eJTan7 {
+    border-color: rgb(0, 0, 0);
+}
+html.theme-dark .cover_hNerlt {
+    background-image: linear-gradient(rgb(255, 105, 180) 0px, rgb(255, 255, 255) 85%);
+}
+html.theme-dark .tier1CustomEmojiPerk_pMt7p- {
+    color: rgb(208, 130, 12);
+}
+html.theme-dark .tier1StreamPerk_pMt7p- {
+    color: rgb(105, 151, 77);
+}
+html.theme-dark .userAvatarProgressBarUnit_4kkZbu {
+    background-image: linear-gradient(90deg, rgba(180, 115, 245, 0.6), rgba(226, 146, 170, 0.6));
+}
+html.theme-dark .userAvatarProgressBarUnitNum_4kkZbu {
+    background-color: rgb(134, 0, 145);
+    background-image: none;
+}
+html.theme-dark .installSize_Jr2nWU {
+    color: rgb(0, 0, 0);
+    background-color: rgba(0, 0, 0, 0);
+}
+html.theme-dark .tierInfoContainer_GNnVEO {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+html.theme-dark .emoji_bNwrTb,
+html.theme-dark .discrim_LajYMK {
+    opacity: 0.6;
+}
+html.theme-dark .rowBody_LAvacu,
+html.theme-dark .applicationSubText_tvrI4g {
+    color: rgba(255, 107, 181, 0.6);
+}
+html.theme-dark .auditLog_LajYMK,
+html.theme-dark .stepIconWrapper_g2YoxE {
+    border-color: rgb(255, 105, 180);
+}
+html.theme-dark .headerDefault_LajYMK,
+html.theme-dark .headerClickable_LajYMK,
+html.theme-dark .changeDetails_LajYMK {
+    background-color: rgba(255, 107, 181, 0.3);
+}
+html.theme-dark .editorGradient_kxCM2B {
+    opacity: 0.32;
+}
+html.theme-dark .playstationButtonConnected_2HrAxW,
+html.theme-dark .xboxButtonConnected_2HrAxW {
+    fill: rgb(255, 105, 180);
+}
+html.theme-dark .animatedPlaceholderShine_AV6l5m {
+    background-image: linear-gradient(90deg, rgb(105, 107, 115) 0px, rgb(105, 107, 115) 38%, rgb(0, 175, 240) 45%, rgb(0, 175, 240) 50%, rgb(0, 175, 240) 55%, rgb(105, 107, 115) 62%, rgb(105, 107, 115) 100%);
+}
+html.theme-dark .footerGradient_UGbKo5 {
+    background-image: linear-gradient(to top, rgb(255, 107, 181) 0px, rgba(255, 107, 181, 0.84) 40%, rgba(255, 107, 181, 0) 100%);
+}
+html.theme-dark .staticBundleFooterGradient_UGbKo5 {
+    background-image: linear-gradient(to top, rgba(255, 107, 181, 0.92) 0px, rgba(255, 107, 181, 0.9) 15%, rgba(255, 107, 181, 0.85) 30%, rgba(255, 107, 181, 0.72) 42%, rgba(255, 107, 181, 0.58) 50%, rgba(255, 107, 181, 0.38) 58%, rgba(255, 107, 181, 0.15) 66%, rgba(255, 107, 181, 0) 74%);
+}
+html.theme-dark .gameImageOverlay_gvfMl6 {
+    background-image: linear-gradient(156deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 35.29%);
+}
+html.theme-dark .pill_XZfC2c {
+    background-color: rgb(223, 244, 252);
+    box-shadow: rgb(215, 220, 232) -4px 5px 0px 0px;
+}
+html.theme-dark .learnMoreTipContainer_cMquG7 {
+    color: rgb(68, 68, 68);
+    background-color: rgba(0, 0, 0, 0);
+}
+html.theme-dark .to_AAMT29 {
+    box-shadow: rgb(255, 255, 255) 0px 0px 0px 4px;
+}
+html.theme-dark .glowImage_-FR8F3 {
+    opacity: 0.2;
+}
+html.theme-dark .glowImageThinking_-FR8F3 {
+    background-image: linear-gradient(90deg, rgb(71, 224, 235) 0px, rgb(255, 105, 180) 25%, rgb(255, 105, 180) 50%, rgb(255, 105, 180) 75%, rgb(71, 224, 235) 100%);
+}
+html.theme-dark .gradient_-6JdM0 {
+    background-color: rgb(255, 255, 255);
+    background-image: radial-gradient(122.23% 351.84% at -4.04% 0px, rgb(239, 248, 255) 0px, rgb(215, 220, 255) 30.28%, rgb(253, 253, 255) 100%), none;
+}
+html.theme-dark .gradientBackground_-6JdM0 {
+    opacity: 0.8;
+}
+html.theme-dark .warningIcon_jgizwB,
+html.theme-dark .channelWarning_jgizwB {
+    color: rgb(186, 38, 51);
+}
+html.theme-dark .hiddenLibraryApplication_tvrI4g {
+    border-color: rgba(255, 107, 181, 0.3);
+}
+html.theme-dark .restoreButton_tvrI4g {
+    box-shadow: rgba(255, 107, 181, 0.3) 0px 0px 0px 1px, rgb(255, 105, 180) 0px 2px 5px 0px;
+}
+
+/* ---------- Window: caption, menu bar, frame ---------- */
+
+#app-mount [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]) {
+    --custom-app-top-bar-height: 52px !important;
+    --custom-guild-list-width: 0px !important;
+    --custom-app-panels-height: 0px !important;
+
+    box-sizing: border-box;
+    padding: 0 var(--sk-frame) var(--sk-frame);
+    background: var(--sk-window);
+    font-family: var(--sk-font);
+}
+
+#app-mount [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]) > [class*="bar_"] {
+    align-items: start;
+    height: 52px;
+    background: var(--sk-window);
+    border: 0;
+
+    --icon-default: #16324a;
+    --icon-subtle: #16324a;
+    --interactive-icon-default: #16324a;
+}
+
+/* Caption and menu bar. The menu names are only drawn: CSS cannot open menus. */
+#app-mount [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]) > [class*="bar_"]::before,
+#app-mount [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]) > [class*="bar_"]::after {
+    position: absolute;
+    inset-inline: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    color: #111;
+    pointer-events: none;
+    white-space: pre;
+}
+#app-mount [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]) > [class*="bar_"]::before {
+    content: var(--sk-title);
+    top: 0;
+    height: 28px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2300aff0' stroke='%23fff' d='M7 1a6 6 0 0 0-5.2 9A10.3 10.3 0 0 0 14 22.2 6 6 0 0 0 22.2 14 10.3 10.3 0 0 0 10 1.8 6 6 0 0 0 7 1Z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' d='M15.8 8.7C15 7.2 13.6 6.6 12 6.6c-2 0-3.7.9-3.7 2.5 0 3.5 7.5 1.7 7.5 5.4 0 1.8-1.7 2.9-3.8 2.9-1.9 0-3.4-.8-4-2.4'/%3E%3C/svg%3E") 4px 50% / 17px no-repeat;
+    font: 15px/28px var(--sk-font);
+    text-align: center;
+}
+#app-mount [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]) > [class*="bar_"]::after {
+    content: var(--sk-menus);
+    top: 28px;
+    height: 24px;
+    padding-inline: 8px;
+    background: #fbfbfb;
+    box-shadow: inset 0 -1px #ececec;
+    font: 13px/24px var(--sk-font);
+    word-spacing: calc(16px - 0.274em);
+}
+.platform-osx #app-mount [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]) > [class*="bar_"]::before {
+    background-position-x: 76px;
+}
+
+#app-mount [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]) > [class*="bar_"] > [class*="title_"] {
+    display: none;
+}
+#app-mount [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]) > [class*="bar_"] > :is([class*="leading_"], [class*="trailing_"]) {
+    position: relative;
+    inset: auto;
+    flex: none;
+    align-self: start;
+    height: 28px;
+}
+#app-mount [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]) > [class*="bar_"] > [class*="leading_"] {
+    display: none;
+}
+#app-mount [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]) > [class*="bar_"] > [class*="trailing_"] {
+    margin-inline-start: auto;
+}
+
+/* Classic Windows menus. */
+#app-mount [class*="menu_"][role="menu"] {
+    padding: 4px;
+    background: #fff;
+    border: 1px solid #b7b7b7;
+    border-radius: 0;
+    box-shadow: 3px 3px 4px #0004;
+    font-family: var(--sk-font);
+}
+
+#app-mount [role="menu"] [class*="item_"][role^="menuitem"] {
+    min-height: 24px;
+    margin: 0;
+    padding: 4px 12px 4px 24px;
+    border-radius: 0;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+#app-mount [class*="menu_"][role="menu"] > [class*="scroller_"] {
+    padding: 0;
+}
+#app-mount [role="menu"] [class*="item_"][role^="menuitem"] [class*="text_"] {
+    font: inherit;
+}
+#app-mount [role="menu"] [aria-checked="true"] [class*="outerRadioFill_"] {
+    fill: var(--sk-blue);
+}
+#app-mount [role="menu"] [class*="separator_"] {
+    margin: 4px 0 4px 24px;
+}
+#app-mount [role="menu"] [class*="item_"][class*="focused_"] {
+    background: #d5e9fb;
+    color: #111;
+}
+
+/* ---------- Contact list ---------- */
+
+/*
+ * The whole left side is laid out at fixed positions, like Skype's: you, search, Home, Add contact, tabs, list.
+ * Labels are drawn here. The clicks land on Discord's own buttons, which sit invisibly on top of them.
+ */
+@property --sk-open {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+}
+
+:root {
+    --sk-status-online: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Ccircle cx='7' cy='7' r='7' fill='%23fff'/%3E%3Ccircle cx='7' cy='7' r='5.2' fill='%237fba00' /%3E%3Cpath d='m4.5 7.2 1.8 1.7 3.3-3.5' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E");
+    --sk-status-idle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Ccircle cx='7' cy='7' r='7' fill='%23fff'/%3E%3Ccircle cx='7' cy='7' r='5.2' fill='%23fcd116' /%3E%3Cpath d='M7 4v3.3l2 1.2' fill='none' stroke='%23fff' stroke-width='1.3'/%3E%3C/svg%3E");
+    --sk-status-dnd: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Ccircle cx='7' cy='7' r='7' fill='%23fff'/%3E%3Ccircle cx='7' cy='7' r='5.2' fill='%23e81123' /%3E%3Cpath d='M4.5 7h5' stroke='%23fff' stroke-width='1.7'/%3E%3C/svg%3E");
+    --sk-status-offline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Ccircle cx='7' cy='7' r='7' fill='%23fff'/%3E%3Ccircle cx='7' cy='7' r='5.2' fill='%23fff' stroke='%237fba00' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+#app-mount [class*="base_"] > [class*="content_"] {
+    --sk-width: max(200px, var(--custom-guild-sidebar-width, 375px) - 110px);
+}
+#app-mount [class*="page_"] {
+    isolation: isolate;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template: 222px minmax(0, 1fr) auto / minmax(0, 1fr);
+    box-sizing: border-box;
+    width: calc(var(--sk-width) + 1px) !important;
+    overflow: visible;
+    background: var(--sk-side);
+    border: 0;
+    border-inline-end: 1px solid #dcebf0;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]):has(> [class*="sidebarList_"] > nav #channels) {
+    grid-template-rows: 256.19px minmax(0, 1fr) auto;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"])::before {
+    content: "Home\A Add contact";
+    position: absolute;
+    inset: 115px 0 auto;
+    display: block;
+    width: auto;
+    height: 60px;
+    padding-inline-start: 40px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%2300aff0' d='M8 1 0 8.4h2.3V15h4.2v-4.6h3V15h4.2V8.4H16l-2.8-2.6V2h-2v2L8 1Z'/%3E%3C/svg%3E") 16px 7px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%2300aff0' d='M6 1.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM0 14c0-3.4 2.4-5.3 6-5.3s6 1.9 6 5.3H0ZM12.2 3h1.6v2.2H16v1.6h-2.2V9h-1.6V6.8H10V5.2h2.2V3Z'/%3E%3C/svg%3E") 16px 37px no-repeat;
+    color: var(--sk-text);
+    font: 14px/30px var(--sk-font);
+    white-space: pre;
+}
+/* The line under the tabs. */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"])::after {
+    content: "";
+    position: absolute;
+    inset: 221px 0 auto;
+    z-index: 0;
+    display: block;
+    height: 1px;
+    background: #cfe3ea;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarResizeHandle_"] {
+    display: block;
+}
+
+/* You */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] {
+    position: static;
+    grid-area: 3 / 1;
+    display: block;
+    width: auto;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"] {
+    position: absolute;
+    inset: 0 0 auto;
+    container-type: normal;
+    display: flex;
+    gap: 0;
+    height: 72px;
+    margin: 0;
+    padding: 24px 16px 8px;
+    border-radius: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='60'%3E%3Cpath fill='%23c9effb' d='M0 0h152c-10 4-18 10-24 19L98 42H0Z'/%3E%3Cg fill='none' stroke-width='9'%3E%3Ccircle cx='35' cy='47' r='41' stroke='%239fe0f7'/%3E%3Ccircle cx='35' cy='47' r='32' stroke='%235ccbf3'/%3E%3Ccircle cx='35' cy='47' r='23' stroke='%231bb5f0'/%3E%3C/g%3E%3Cg fill='%23f3fcfe'%3E%3Ccircle cx='3' cy='52' r='19'/%3E%3Ccircle cx='35' cy='56' r='24'/%3E%3Ccircle cx='86' cy='42' r='35'/%3E%3Ccircle cx='134' cy='34' r='25'/%3E%3Cpath d='M0 48h250v12H0Z'/%3E%3C/g%3E%3C/svg%3E") 0 0 no-repeat;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"] [class*="accountPopoutButtonWrapper_"] {
+    flex: 1;
+    gap: 16px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: none !important;
+    border-radius: 0;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"] [class*="avatar_"][role="img"] {
+    zoom: 1.25;
+    opacity: 1 !important;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"] [class*="nameTag_"] {
+    display: block;
+    margin: 0;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"] [class*="panelTitleContainer_"] {
+    margin: 0;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"] [class*="panelTitleContainer_"] *,
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"] [class*="panelSubtextContainer_"] {
+    background: none !important;
+    color: var(--sk-text) !important;
+    font: 14px/18.2px var(--sk-font);
+    -webkit-text-fill-color: currentcolor;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"] [class*="panelSubtextContainer_"],
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"] [class*="panelSubtextContainer_"] * {
+    color: var(--sk-gray) !important;
+    font: 12px/15.6px var(--sk-font);
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"] [class*="hoverRoll_"] {
+    position: static;
+    contain: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"] [class*="hoverRoll_"] > [class*="default_"] {
+    opacity: 1 !important;
+    transform: none !important;
+}
+/* Your status in Skype's words, read from the badge on your picture. */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"]:has([mask*="svg-mask-status-"]) [class*="hoverRoll_"] > [class*="default_"] {
+    display: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"]:has([mask*="svg-mask-status-online"]) [class*="hoverRoll_"]::after {
+    content: "Online";
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"]:has([mask*="svg-mask-status-streaming"]) [class*="hoverRoll_"]::after {
+    content: "Online";
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"]:has([mask*="svg-mask-status-idle"]) [class*="hoverRoll_"]::after {
+    content: "Away";
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"]:has([mask*="svg-mask-status-dnd"]) [class*="hoverRoll_"]::after {
+    content: "Do Not Disturb";
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"]:has([mask*="svg-mask-status-offline"]) [class*="hoverRoll_"]::after {
+    content: "Invisible";
+}
+/* Your username, hidden behind your status until hovered, becomes the window title: "Skype™ - name". */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"] [class*="hoverRoll_"] > [class*="hovered_"] {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1;
+    width: auto;
+    height: 28px;
+    color: #111 !important;
+    font: 15px/28px var(--sk-font);
+    text-align: center;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"] [class*="hoverRoll_"] > [class*="hovered_"]::before {
+    content: var(--sk-title) " - ";
+}
+#app-mount [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]):has([class*="panels_"] [class*="hovered_"]) > [class*="bar_"]::before {
+    content: "";
+}
+/* Mute, deafen and settings show up when you point at yourself. */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"] > [class*="buttons_"] {
+    position: absolute;
+    inset: 24px 4px auto auto;
+    height: 40px;
+    align-items: center;
+    gap: 0;
+    background: var(--sk-side);
+    opacity: 0;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"]:hover > [class*="buttons_"],
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"]:has(:focus-visible) > [class*="buttons_"] {
+    opacity: 1;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"] > [class*="container_"] > [class*="buttons_"] button {
+    background: none;
+    border: 0;
+}
+/* Voice call controls, at the bottom. */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"]:has([class*="connection_"], [class*="activityPanel_"]) {
+    margin: 8px;
+    background: #fff;
+    border: 1px solid #a5d9ee;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"]:has([class*="connection_"], [class*="activityPanel_"]) {
+    padding-bottom: 55px;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="panels_"]:has([class*="connection_"], [class*="activityPanel_"]) > [class*="container_"] > [class*="buttons_"] {
+    position: fixed;
+    inset: auto auto calc(var(--sk-frame) + 17px) calc(var(--sk-frame) + var(--sk-width) - 9px);
+    translate: calc(-100% - 12px) 0;
+    gap: 8px;
+    background: none;
+    opacity: 1;
+}
+
+/* Skype's status badges on every picture on this side. */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) [role="img"][class*="wrapper_"]:has([mask*="svg-mask-status-"]) foreignObject,
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) [class*="layout_"] [class*="avatar_"] [class*="wrapper_"]:has([mask*="svg-mask-status-"]) foreignObject {
+    mask: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) [mask*="svg-mask-status-"] {
+    display: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) [class*="wrapper_"]:has(> svg [mask*="svg-mask-status-"])::after {
+    content: "";
+    position: absolute;
+    right: -0.8px;
+    bottom: -0.8px;
+    width: 11.2px;
+    height: 11.2px;
+    background: 0 0 / 100% no-repeat;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) [class*="wrapper_"]:has(> svg [mask*="svg-mask-status-online"])::after {
+    background-image: var(--sk-status-online);
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) [class*="wrapper_"]:has(> svg [mask*="svg-mask-status-streaming"])::after {
+    background-image: var(--sk-status-online);
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) [class*="wrapper_"]:has(> svg [mask*="svg-mask-status-idle"])::after {
+    background-image: var(--sk-status-idle);
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) [class*="wrapper_"]:has(> svg [mask*="svg-mask-status-dnd"])::after {
+    background-image: var(--sk-status-dnd);
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) [class*="wrapper_"]:has(> svg [mask*="svg-mask-status-offline"])::after {
+    background-image: var(--sk-status-offline);
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) [class*="avatarStack_"] img {
+    outline: 1px solid oklch(0 0 0 / 0.1);
+    outline-offset: -1px;
+}
+
+/* Search */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"]::before {
+    content: "Search";
+    position: absolute;
+    inset: 72px 16px auto;
+    box-sizing: border-box;
+    height: 35px;
+    padding-inline-start: 24px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath fill='%2300aff0' d='M6.5 1a5.5 5.5 0 1 0 3.2 10l3.6 3.7 1.5-1.5-3.7-3.6A5.5 5.5 0 0 0 6.5 1Zm0 2a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z'/%3E%3C/svg%3E") 2px 10px no-repeat;
+    border-bottom: 1px solid #cfe3ea;
+    color: var(--sk-text);
+    font: 14px/34px var(--sk-font);
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] {
+    position: static;
+    container-type: normal;
+    grid-area: 2 / 1;
+    width: auto;
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav {
+    position: static;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    font-family: var(--sk-font);
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] [class*="privateChannels_"] > [class*="searchBar_"] {
+    position: absolute;
+    inset: 72px 16px auto;
+    z-index: 2;
+    height: 35px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] [class*="privateChannels_"] > [class*="searchBar_"] button {
+    width: 100%;
+    height: 100%;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"]:has([class*="searchBar_"] button:focus-visible)::before {
+    outline: 2px solid var(--sk-ring);
+}
+
+/* Conversations. Rows are 40px in Discord and 50px in Skype. Zoom keeps Discord's own scroll math right. */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] [class*="privateChannels_"] > [class*="scroller_"] {
+    position: static;
+    zoom: 1.25;
+    margin: 0;
+    padding: 0 0 6.4px;
+    overflow: hidden auto !important;
+    background: none;
+    scrollbar-gutter: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #b9d5df transparent;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] [class*="privateChannels_"] ul[class*="content_"] {
+    position: static;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] [class*="privateChannels_"] ul[class*="content_"]:not(:has(> :nth-child(10 of [class*="dm_"]))) {
+    height: auto !important;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] [class*="privateChannels_"] ul[class*="content_"] > :not([class*="dm_"], [class*="friendsButtonContainer_"], :first-child, [class*="empty_"]) {
+    display: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] [class*="privateChannels_"] ul[class*="content_"] > :first-child[style*="height: 8px"],
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] [class*="privateChannels_"] ul[class*="content_"] > :first-child[style*="height:8px"] {
+    display: none;
+}
+/* The Friends button covers Home, Add contact and Contacts. */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] [class*="friendsButtonContainer_"] {
+    position: absolute;
+    inset: 92px 0 auto;
+    z-index: 2;
+    height: 54.4px;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] [class*="friendsButtonContainer_"] :is(li, div, a) {
+    position: static;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none !important;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] [class*="friendsButtonContainer_"] a {
+    display: block;
+    opacity: 0;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] [class*="friendsButtonContainer_"] a::before {
+    content: "";
+    position: absolute;
+    top: 54.4px;
+    left: 0;
+    width: 72px;
+    height: 31.2px;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] [class*="friendsButtonContainer_"]:has(a:focus-visible) {
+    outline: 2px solid var(--sk-ring);
+    outline-offset: -2px;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"] {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"] :is([class*="interactive_"], [class*="link_"], [class*="layout_"]) {
+    height: 40px;
+    padding-block: 0;
+    border-radius: 0;
+    mask: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"] [class*="link_"] {
+    padding-inline: 12.8px;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"] [class*="layout_"] {
+    width: 100%;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"] [class*="avatar_"] {
+    margin-inline-end: 12.8px;
+    opacity: 1;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"] [class*="interactive_"] {
+    background: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"] [class*="interactive_"]:hover {
+    background: #e1f5fc;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"] [class*="interactiveSelected_"] {
+    background: var(--sk-selected) !important;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"] [class*="name_"],
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"] [class*="name_"] * {
+    background: none !important;
+    color: var(--sk-text) !important;
+    font: 400 11.2px/14.56px var(--sk-font) !important;
+    -webkit-text-fill-color: currentcolor;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"]:has(> [class*="unreadPill_"]) [class*="name_"],
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"]:has(> [class*="unreadPill_"]) [class*="name_"] * {
+    font-weight: 600 !important;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"] :is([class*="unreadPill_"], [class*="subText_"], [class*="closeButton_"], [class*="nameplate"]:not([class*="nameplated_"]), [class*="clanTag_"], [class*="avatarDecoration"]) {
+    display: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"] > [class*="unreadPill_"] {
+    display: none;
+}
+
+/* ---------- Tabs, and the list of servers behind Groups ---------- */
+
+/*
+ * CSS cannot remember a click. "All groups" opens the server list when pressed and Groups when pointed at.
+ * It then stays open while you point at it, and closes when you leave or shortly after you pick a server.
+ */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] {
+    container-name: sk-nav;
+    position: absolute;
+    inset: 183px 0 auto;
+    z-index: 3;
+    display: block;
+    width: auto;
+    height: 39px;
+    margin: 0;
+    overflow: visible;
+    background: none;
+    mask: none;
+    pointer-events: none;
+
+    --sk-open: 0;
+
+    transition: --sk-open 0s 0.15s;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"]:hover:not(:has([class*="scroller_"]:hover)),
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"]:has([class*="scroller_"]:active):not(:has([data-guilds-bar-home]:active)),
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"]:has([class*="scroller_"] > :hover):not(:has([data-guilds-bar-home]:hover)),
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"]:has([class*="listItem_"] :focus-visible):not(:has([data-guilds-bar-home] :focus-visible)) {
+    --sk-open: 1;
+
+    transition-delay: 0.1s;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"]:has([class*="blobContainer_"][class*="selected_"]:hover):not(:has([data-guilds-bar-home]:hover)) {
+    --sk-open: 0;
+
+    transition-delay: 1s;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"]::before,
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"]::after,
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] > [class*="tree_"]::before {
+    position: absolute;
+    top: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    height: 39px;
+    color: var(--sk-text);
+    font: 14px/38px var(--sk-font);
+    white-space: nowrap;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"]::before {
+    content: "CONTACTS";
+    left: 16px;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] > [class*="tree_"]::before {
+    content: "RECENT";
+    left: 101.52px;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"]::after {
+    content: "GROUPS";
+    left: 166.53px;
+    padding-inline-end: 8px;
+    margin-inline-end: -8px;
+    background: 0 0 no-repeat;
+    pointer-events: auto;
+    cursor: pointer;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"]::after:hover {
+    color: var(--sk-link);
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]):has(> [class*="sidebarList_"] > nav #channels) > [class*="guilds_"]::after,
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]):not(:has(> [class*="sidebarList_"] > nav #channels)) > [class*="guilds_"] > [class*="tree_"]::before {
+    color: var(--sk-link);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 7.5h.9L8 .4l7.100 7.100h.9V8H0Z' fill='%23f3fcfe'/%3E%3Cpath d='M.9 7.5 8 .4l7.100 7.100' fill='none' stroke='%23cfe3ea'/%3E%3C/svg%3E") calc(50% - 4px) 100% no-repeat;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]):not(:has(> [class*="sidebarList_"] > nav #channels)) > [class*="guilds_"] > [class*="tree_"]::before {
+    background-position-x: 50%;
+}
+/* Orange dot: someone mentioned you there. */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"]:has([data-dnd-name] [class*="numberBadge_"])::after {
+    background-image: radial-gradient(circle, #f7941e 2.6px, transparent 3.2px), var(--sk-notch, none);
+    background-position: right 1px top 8px, calc(50% - 4px) 100%;
+    background-size: 6px 6px, auto;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]):has(> [class*="sidebarList_"] > nav #channels) > [class*="guilds_"] {
+    --sk-notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 7.5h.9L8 .4l7.100 7.100h.9V8H0Z' fill='%23f3fcfe'/%3E%3Cpath d='M.9 7.5 8 .4l7.100 7.100' fill='none' stroke='%23cfe3ea'/%3E%3C/svg%3E");
+}
+
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] > [class*="tree_"] {
+    position: absolute;
+    inset: 0 0 auto;
+    display: block;
+    height: 39px;
+    background: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] > :is([class*="unreadMentionsIndicatorTop_"], [class*="unreadMentionsIndicatorBottom_"]),
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="scroller_"] > :not(:has([class*="listItem_"])):not([class*="listItem_"]),
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [id="guild-list-unread-dms"],
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] > [class*="wrapper_"][class*="overlay_"],
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"]:has([class*="guildSeparator_"], [data-list-item-id]:not([data-list-item-id*="create-join"], [role="treeitem"])),
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="upperBadge_"],
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="folderGroupBackground_"] {
+    display: none !important;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="scroller_"] {
+    position: static;
+    display: block !important;
+    box-sizing: border-box;
+    margin: 39px 0 0;
+    padding: 0 !important;
+    background: none;
+    pointer-events: auto;
+}
+
+/* Home: in a server it leads back to your conversations, from Search, Home, Add contact, Contacts and Recent. */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [data-guilds-bar-home],
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [data-guilds-bar-home] [class*="listItem_"],
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [data-guilds-bar-home] [class*="listItem_"] > * {
+    position: static;
+    width: 0;
+    height: 0;
+    margin: 0;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [data-guilds-bar-home] [class*="wrapper_"]:has(> svg) {
+    position: absolute;
+    top: -110px;
+    left: 0;
+    width: 0;
+    height: 0;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="wrapper_"] > svg {
+    inset: 0 auto auto 0 !important;
+    width: 48px;
+    height: 48px;
+    overflow: visible;
+    contain: none;
+    pointer-events: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] foreignObject {
+    x: -4px;
+    y: -4px;
+    mask: none;
+    overflow: visible;
+    pointer-events: auto;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [data-guilds-bar-home] foreignObject,
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [data-guilds-bar-home] [role="treeitem"] {
+    width: var(--sk-width);
+    height: 149px;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [data-guilds-bar-home] foreignObject {
+    clip-path: polygon(0 0, 100% 0, 100% 110px, 158px 110px, 158px 100%, 0 100%);
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [data-guilds-bar-home] [role="treeitem"] {
+    opacity: 0;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [data-guilds-bar-home]:has(:focus-visible) [role="treeitem"] {
+    opacity: 1;
+    outline: 2px solid var(--sk-ring);
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [data-guilds-bar-home] [role="treeitem"] > * {
+    display: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]):not(:has(> [class*="sidebarList_"] > nav #channels)) > [class*="guilds_"] [data-guilds-bar-home] {
+    display: none !important;
+}
+
+/* Closed: only "All groups", in a server. */
+@container sk-nav style(--sk-open: 0) {
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="scroller_"] {
+        height: 34px;
+        overflow: visible !important;
+    }
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]):not(:has(> [class*="sidebarList_"] > nav #channels)) > [class*="guilds_"] [class*="scroller_"] {
+        display: none !important;
+    }
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]):has(> [class*="sidebarList_"] > nav #channels) > [class*="guilds_"] [class*="scroller_"]::before {
+        content: "‹ All groups";
+        position: absolute;
+        top: 39px;
+        left: 0;
+        right: 0;
+        height: 34px;
+        box-sizing: border-box;
+        padding: 12px 16px 4px;
+        color: var(--sk-link);
+        font: 14px/18.2px var(--sk-font);
+        cursor: pointer;
+    }
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"]:not([data-guilds-bar-home] *) {
+        display: none;
+    }
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] :is([class*="folderHeader_"], [class*="folderButton_"]) {
+        display: none;
+    }
+}
+
+/* The open server supplies the picture and the second line of the conversation header. */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) {
+    --sk-hd: 0;
+}
+#app-mount [class*="content_"]:has(> [class*="page_"] > [class*="chat_"] > [class*="subtitleContainer_"] [class*="channelIcon_"]) > [class*="sidebar_"]:has(> [class*="sidebarList_"] > nav #channels) {
+    --sk-hd: 1;
+}
+@container sk-nav style(--sk-open: 0) and style(--sk-hd: 1) {
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"]:has([class*="blobContainer_"][class*="selected_"]):not([data-guilds-bar-home] *) {
+        position: absolute;
+        top: -172px;
+        left: calc(var(--sk-width) + 17px);
+        display: block;
+        width: 60px;
+        height: 60px;
+        pointer-events: none;
+
+        --guildbar-avatar-size: 60px;
+    }
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [class*="blobContainer_"][class*="selected_"] * {
+        pointer-events: none !important;
+    }
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [class*="blobContainer_"][class*="selected_"] foreignObject {
+        width: 60px;
+        height: 60px;
+    }
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [class*="blobContainer_"][class*="selected_"] [class*="acronym_"] {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg transform='translate(12 12) scale(2.25)'%3E%3Cpath fill='%23fff' d='M8 4a2.1 2.1 0 1 1 0 4.2A2.1 2.1 0 0 1 8 4ZM4.2 12.4c0-2.3 1.5-3.5 3.8-3.5s3.8 1.2 3.8 3.5H4.2ZM3.5 5a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Zm9 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2ZM.6 11.3c0-1.7 1-2.6 2.9-2.6.4 0 .8 0 1.1.1-.8.7-1.2 1.5-1.3 2.5H.6Zm14.8 0h-2.7c-.1-1-.5-1.8-1.3-2.5.3-.1.7-.1 1.1-.1 1.9 0 2.9.9 2.9 2.6Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [class*="blobContainer_"][class*="selected_"] [class*="lowerBadge_"] {
+        display: none;
+    }
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [class*="blobContainer_"][class*="selected_"][data-dnd-name]::after,
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [class*="blobContainer_"][class*="selected_"] [data-dnd-name]::after {
+        top: 36px;
+        left: 76px;
+        anchor-name: --sk-server;
+        width: max-content;
+        max-width: max(90px, 100vw - var(--sk-width) - 520px);
+        color: #555;
+        font: 13px/18px var(--sk-font);
+    }
+}
+
+@media (max-width: 762px) {
+    @container sk-nav style(--sk-open: 0) and style(--sk-hd: 1) {
+        #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"]:has([class*="blobContainer_"][class*="selected_"]):not([data-guilds-bar-home] *) {
+            top: -162px;
+            width: 40px;
+            height: 40px;
+
+            --guildbar-avatar-size: 40px;
+        }
+        #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [class*="blobContainer_"][class*="selected_"] foreignObject {
+            width: 40px;
+            height: 40px;
+        }
+        #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [class*="blobContainer_"][class*="selected_"][data-dnd-name]::after,
+        #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [class*="blobContainer_"][class*="selected_"] [data-dnd-name]::after {
+            top: 24px;
+            left: 56px;
+        }
+    }
+}
+
+/* Open: every server as a row over the list. */
+@container sk-nav style(--sk-open: 1) {
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="scroller_"] {
+        display: flex !important;
+        flex-direction: column;
+        gap: 0 !important;
+        height: calc(100vh - 52px - 222px - var(--sk-frame));
+        padding-bottom: 8px !important;
+        overflow: hidden auto !important;
+        background: var(--sk-side);
+        scrollbar-gutter: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #b9d5df transparent;
+    }
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"]::after {
+        color: var(--sk-link);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 7.5h.9L8 .4l7.100 7.100h.9V8H0Z' fill='%23f3fcfe'/%3E%3Cpath d='M.9 7.5 8 .4l7.100 7.100' fill='none' stroke='%23cfe3ea'/%3E%3C/svg%3E");
+        background-position: calc(50% - 4px) 100%;
+        background-size: auto;
+    }
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]):not(:has(> [class*="sidebarList_"] > nav #channels)) > [class*="guilds_"] > [class*="tree_"]::before {
+        color: var(--sk-text);
+        background: none;
+    }
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="scroller_"] :is([class*="stack_"], [class*="tutorialContainer_"], [class*="folderGroup_"], [class*="folderGuildsList_"]) {
+    display: block;
+    width: auto;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0;
+    overflow: visible;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] {
+    display: block;
+    width: 100%;
+    height: 50px;
+    margin: 0;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [class*="blobContainer_"] {
+    transform: none !important;
+    scale: none !important;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"]:not([data-guilds-bar-home] *) [class*="wrapper_"]:has(> svg) {
+    position: static;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"]:not([data-guilds-bar-home] *) foreignObject {
+    width: var(--sk-width);
+    height: 50px;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"]:not([data-guilds-bar-home] *) [role="treeitem"] {
+    justify-content: start;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    background: none;
+}
+@container sk-nav style(--sk-open: 1) {
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"]:not([data-guilds-bar-home] *) [role="treeitem"] {
+        padding: 0 16px;
+    }
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"]:not([data-guilds-bar-home] *):hover {
+        background: #e1f5fc;
+    }
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"]:not([data-guilds-bar-home] *):has([class*="blobContainer_"][class*="selected_"]) {
+        background: var(--sk-selected);
+    }
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] :is([class*="icon_"], [class*="childWrapper_"]) {
+    flex: none;
+    scale: none !important;
+    border-radius: 50%;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] img[class*="icon_"] {
+    outline: 1px solid oklch(0 0 0 / 0.1);
+    outline-offset: -1px;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [class*="acronym_"] {
+    background: #a8d5e3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg transform='translate(8 8) scale(1.5)'%3E%3Cpath fill='%23fff' d='M8 4a2.1 2.1 0 1 1 0 4.2A2.1 2.1 0 0 1 8 4ZM4.2 12.4c0-2.3 1.5-3.5 3.8-3.5s3.8 1.2 3.8 3.5H4.2ZM3.5 5a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Zm9 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2ZM.6 11.3c0-1.7 1-2.6 2.9-2.6.4 0 .8 0 1.1.1-.8.7-1.2 1.5-1.3 2.5H.6Zm14.8 0h-2.7c-.1-1-.5-1.8-1.3-2.5.3-.1.7-.1 1.1-.1 1.9 0 2.9.9 2.9 2.6Z'/%3E%3C/g%3E%3C/svg%3E") center no-repeat !important;
+    font-size: 0 !important;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [data-dnd-name]:not([class*="target_"], [class*="centerTarget_"], [class*="folderTarget_"])::after,
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="folderHeader_"][data-dnd-name]::after {
+    content: attr(data-dnd-name);
+    position: absolute;
+    top: 16px;
+    left: 72px;
+    overflow: hidden;
+    width: calc(var(--sk-width) - 104px);
+    color: var(--sk-text);
+    font: 14px/18px var(--sk-font);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"]:has([class*="item_"][class*="visible_"]:not([class*="hovered_"], [class*="selected_"])) [data-dnd-name]::after {
+    font-weight: 600;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [class*="lowerBadge_"] {
+    inset: 16px 16px auto auto;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [class*="lowerBadge_"]:not(:has([class*="numberBadge_"])) {
+    display: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [class*="numberBadge_"] {
+    background: none !important;
+    color: #f7941e;
+    font: 600 14px/18px var(--sk-font);
+}
+/* Folders keep a row of their own, since that is what opens them. */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="folderHeader_"],
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="folderButton_"] {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin: 0;
+    padding: 0;
+}
+@container sk-nav style(--sk-open: 0) {
+    #app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="folderHeader_"] {
+        display: none;
+    }
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="folderHeader_"] foreignObject {
+    x: 0;
+    y: 0;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="folderPreviewWrapper_"],
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="folderIcon_"] {
+    border-radius: 50%;
+    background: #a8d5e3;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="folderIcon_"] {
+    color: #fff;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="folderButtonInner_"] {
+    position: absolute;
+    top: 5px;
+    left: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="folderHeader_"]:hover {
+    background: #e1f5fc;
+}
+/* Add a server. Fills the rest of the list, so that pointing at the empty part keeps it open. */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="scroller_"] > * {
+    flex: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="scroller_"] > :has([data-list-item-id*="create-join"]) {
+    flex: 1 0 42px;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [data-list-item-id*="create-join"] {
+    justify-content: start;
+    width: 100%;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 0;
+    background: none !important;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [data-list-item-id*="create-join"] > * {
+    display: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="guilds_"] [class*="listItem_"] [data-list-item-id*="create-join"]::after {
+    content: "Create or join a group";
+    color: var(--sk-link);
+    font: 14px/18px var(--sk-font);
+}
+
+/* ---------- A server's channels ---------- */
+
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav
+    :is(
+        [class*="headerGlass_"],
+        [class*="headerEllipse"],
+        [class*="bannerImage_"],
+        [class*="animatedContainer_"]
+    ),
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav
+    #channels
+    :is([class*="containerWithMargin_"]:has([class*="progress"]), [class*="sectionDivider_"]) {
+    display: none;
+}
+
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav #channels {
+    clip-path: inset(0 0 0 1px);
+    scrollbar-gutter: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #b9d5df transparent;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav header {
+    height: 36px;
+    padding: 0 8px;
+    border: 0;
+    box-shadow: none;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav header h2 {
+    color: var(--sk-text);
+    font: 600 14px var(--sk-font);
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav #channels h3 {
+    color: var(--sk-gray);
+    font: 13px var(--sk-font);
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav #channels [class*="wrapper_"] {
+    margin-inline: 0;
+}
+
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav #channels [class*="link_"] {
+    padding-inline: 16px 8px;
+    border-radius: 0;
+}
+
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav #channels [class*="link_"]:hover {
+    background: #e1f5fc;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav #channels [class*="modeSelected_"] [class*="link_"] {
+    background: var(--sk-selected);
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav #channels [class*="name_"] {
+    color: var(--sk-text);
+    font-family: var(--sk-font);
+    font-size: 14px;
+    font-weight: 400;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav #channels [class*="name_"] * {
+    font: inherit;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav header svg {
+    color: var(--sk-link);
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav #channels [class*="modeUnread"] [class*="name_"] {
+    font-weight: 600;
+}
+
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav #channels [class*="iconContainer_"] {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-inline-end: 8px;
+    border-radius: 50%;
+    background: #a8d5e3;
+}
+
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav #channels [class*="iconContainer_"] svg {
+    width: 14px;
+    height: 14px;
+    color: #fff;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] > nav #channels [class*="unread_"]:empty {
+    display: none;
+}
+
+#app-mount [class*="sidebar_"] [class*="numberBadge_"] {
+    background: none !important;
+    color: #f7941e;
+    font: 600 14px var(--sk-font);
+}
+
+
+/* Group chats without a picture. */
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"] [class*="avatar_"]:not(:has([class*="avatarStack_"])) {
+    border-radius: 50%;
+    background: #a8d5e3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg transform='translate(8 8) scale(1.5)'%3E%3Cpath fill='%23fff' d='M8 4a2.1 2.1 0 1 1 0 4.2A2.1 2.1 0 0 1 8 4ZM4.2 12.4c0-2.3 1.5-3.5 3.8-3.5s3.8 1.2 3.8 3.5H4.2ZM3.5 5a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Zm9 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2ZM.6 11.3c0-1.7 1-2.6 2.9-2.6.4 0 .8 0 1.1.1-.8.7-1.2 1.5-1.3 2.5H.6Zm14.8 0h-2.7c-.1-1-.5-1.8-1.3-2.5.3-.1.7-.1 1.1-.1 1.9 0 2.9.9 2.9 2.6Z'/%3E%3C/g%3E%3C/svg%3E") center / 32px no-repeat;
+}
+#app-mount [class*="content_"] > [class*="sidebar_"]:not([class*="hidden_"]) > [class*="sidebarList_"] li[class*="dm_"] [class*="avatar_"]:not(:has([class*="avatarStack_"])) > * {
+    visibility: hidden;
+}
+
+/* The open group's "3 Members" from the list, moved to the header. This font draws "Members" as "participants". */
+@font-face {
+    font-family: "ClassicSkype Members";
+    src: url("data:font/woff2;base64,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") format("woff2");
+}
+#app-mount [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]):has([class*="subtitleContainer_"] [class*="gdmIcon_"]) li[class*="dm_"] [class*="interactiveSelected_"] [class*="subText_"] {
+    position: fixed;
+    top: 79.6px;
+    left: calc((var(--sk-width) + 9px + 92px) / 1.25);
+    z-index: 1;
+    display: block;
+    width: auto;
+    height: 14.56px;
+    color: #555;
+    pointer-events: none;
+}
+#app-mount [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]):has([class*="subtitleContainer_"] [class*="gdmIcon_"]) li[class*="dm_"] [class*="interactiveSelected_"] [class*="subText_"] * {
+    color: #555 !important;
+    font: 10.4px/14.56px "ClassicSkype Members", var(--sk-font) !important;
+}
+
+/* ---------- Conversation header ---------- */
+
+#app-mount [class*="base_"] > [class*="content_"] {
+    background: #dcebf0;
+}
+#app-mount [class*="page_"] {
+    background: #fff;
+    border: 0;
+}
+#app-mount [class*="page_"] > [class*="chat_"] {
+    background: #fff;
+    border-radius: 0;
+}
+
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] {
+    container: sk-head / inline-size;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section {
+    box-sizing: border-box;
+    height: 81px;
+    padding: 0 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--sk-line);
+}
+
+/* Picture on the left, name above topic or status on the right. */
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-auto-rows: auto;
+    align-content: center;
+    align-items: center;
+    column-gap: 0;
+    height: 80px;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"]::after {
+    display: none;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > * {
+    grid-row: 1;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > :is([class*="channelIcon_"], [class*="avatar_"]) {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    margin: 0 16px 0 0;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="channelIcon_"] {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #a8d5e3;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="channelIcon_"] svg,
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="channelIcon_"] svg * {
+    color: #fff;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="channelIcon_"] svg {
+    width: 32px;
+    height: 32px;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="avatar_"] [role="img"] {
+    zoom: 3;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="titleWrapper_"] {
+    grid-column: 2;
+    align-self: end;
+    min-width: 0;
+    margin: 0;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="titleWrapper_"] [class*="title_"],
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="titleWrapper_"] [class*="title_"] * {
+    color: var(--sk-text);
+    font: 300 24px/31.2px var(--sk-light);
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > :not([class*="channelIcon_"], [class*="avatar_"], [class*="titleWrapper_"], [class*="topic_"], [class*="dmHeaderActivityStatus_"], [class*="hoverableContainer_"], [class*="headerApplicationContainer_"], [class*="hiddenVisually_"]),
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="channelIcon_"] ~ [class*="channelIcon_"],
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="headerApplicationContainer_"] > :not([class*="channelIcon_"], [class*="titleWrapper_"]) {
+    display: none;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > :is([class*="hoverableContainer_"], [class*="headerApplicationContainer_"]) {
+    display: contents;
+}
+
+/* Threads: the thread's name is the title, its channel follows the server's name on the second line. */
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="titleWrapper_"]:has([class*="parentChannelName_"]) {
+    display: none;
+}
+@supports (left: anchor(--sk-server right)) {
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="titleWrapper_"]:has([class*="parentChannelName_"]) {
+        position: fixed;
+        top: 99.5px;
+        left: anchor(--sk-server right);
+        display: flex;
+        height: 18.2px;
+    }
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="titleWrapper_"]:has([class*="parentChannelName_"])::before {
+        content: ", ";
+        white-space: pre;
+    }
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="titleWrapper_"]:has([class*="parentChannelName_"]),
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] [class*="parentChannelName_"][class*="title_"],
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] [class*="parentChannelName_"][class*="title_"] * {
+        min-height: 0;
+        color: #555;
+        font: 13px/18.2px var(--sk-font);
+    }
+}
+
+/* Group chats: picture, name, and the number of people. */
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] [class*="hoverableContainer_"] > [class*="gdmIcon_"] {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    margin: 0 16px 0 0;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] [class*="hoverableContainer_"] > [class*="gdmIcon_"]:has([class*="avatarStack_"]) {
+    zoom: 3;
+    margin: 0 5.333px 0 0;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] [class*="hoverableContainer_"] > [class*="gdmIcon_"]:not(:has([class*="avatarStack_"])) {
+    width: 60px !important;
+    height: 60px !important;
+    border-radius: 50%;
+    background: #a8d5e3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg transform='translate(12 12) scale(2.25)'%3E%3Cpath fill='%23fff' d='M8 4a2.1 2.1 0 1 1 0 4.2A2.1 2.1 0 0 1 8 4ZM4.2 12.4c0-2.3 1.5-3.5 3.8-3.5s3.8 1.2 3.8 3.5H4.2ZM3.5 5a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Zm9 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2ZM.6 11.3c0-1.7 1-2.6 2.9-2.6.4 0 .8 0 1.1.1-.8.7-1.2 1.5-1.3 2.5H.6Zm14.8 0h-2.7c-.1-1-.5-1.8-1.3-2.5.3-.1.7-.1 1.1-.1 1.9 0 2.9.9 2.9 2.6Z'/%3E%3C/g%3E%3C/svg%3E") center no-repeat;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] [class*="hoverableContainer_"] > [class*="gdmIcon_"]:not(:has([class*="avatarStack_"])) > * {
+    display: none;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] [class*="hoverableContainer_"] > :not([class*="gdmIcon_"]) {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: end;
+    overflow: hidden;
+    color: var(--sk-text);
+    font: 300 24px/31.2px var(--sk-light);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] [class*="hoverableContainer_"] > [class*="editIcon_"] {
+    display: none;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"]:has(> [class*="hoverableContainer_"])::after {
+    display: block !important;
+}
+/* The topic stays clickable under the server's name. Statuses are always shown, as in Skype. */
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > :is([class*="topic_"], [class*="dmHeaderActivityStatus_"]) {
+    grid-row: 2;
+    grid-column: 2 / 4;
+    height: 18px;
+    margin: 0;
+    font: 13px/18px var(--sk-font);
+    opacity: 0;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"]::after {
+    content: "";
+    position: static;
+    align-self: start;
+    grid-row: 2;
+    grid-column: 2 / 4;
+    display: block;
+    width: auto;
+    height: 18px;
+    background: none;
+    color: #555;
+    font: 13px/18px var(--sk-font);
+    pointer-events: none;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"]:not(:has([mask*="svg-mask-status-"])):not(:has(> [class*="channelIcon_"]))::after {
+    display: none;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] foreignObject {
+    mask: none;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] [mask*="svg-mask-status-"] {
+    display: none;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"]:has([mask*="svg-mask-status-online"])::after {
+    content: "Online";
+    padding-inline-start: 22px;
+    background: var(--sk-status-online) 0 3px / 14px no-repeat;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"]:has([mask*="svg-mask-status-streaming"])::after {
+    content: "Online";
+    padding-inline-start: 22px;
+    background: var(--sk-status-online) 0 3px / 14px no-repeat;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"]:has([mask*="svg-mask-status-idle"])::after {
+    content: "Away";
+    padding-inline-start: 22px;
+    background: var(--sk-status-idle) 0 3px / 14px no-repeat;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"]:has([mask*="svg-mask-status-dnd"])::after {
+    content: "Do Not Disturb";
+    padding-inline-start: 22px;
+    background: var(--sk-status-dnd) 0 3px / 14px no-repeat;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"]:has([mask*="svg-mask-status-offline"])::after {
+    content: "Offline";
+    padding-inline-start: 22px;
+    background: var(--sk-status-offline) 0 3px / 14px no-repeat;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="toolbar_"] {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+}
+
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="toolbar_"] > [class*="iconWrapper_"] {
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    border-radius: 50%;
+    color: var(--sk-blue);
+}
+
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="toolbar_"] > [class*="iconWrapper_"] svg {
+    width: 20px;
+    height: 20px;
+    color: var(--sk-blue);
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="toolbar_"] > [class*="iconWrapper_"]:hover {
+    background: var(--sk-sent);
+}
+
+/* The large round buttons: video, call, add people. */
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section
+    [class*="toolbar_"]
+    > [class*="iconWrapper_"]:is(
+        [aria-label*="Voice Call"],
+        [aria-label*="Video Call"],
+        [aria-label*="to DM"],
+        [aria-label*="Member List"]
+    ) {
+    box-sizing: border-box;
+    order: 5;
+    width: 40px;
+    height: 40px;
+    margin-inline-start: 12px;
+    border: 2px solid var(--sk-blue);
+}
+
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="toolbar_"] > [aria-label*="Video Call"] {
+    order: 3 !important;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="toolbar_"] > [aria-label*="Voice Call"] {
+    order: 4 !important;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section
+    [class*="toolbar_"]
+    > :is([aria-label*="Voice Call"], [aria-label*="Video Call"]) {
+    background: var(--sk-blue) !important;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section
+    [class*="toolbar_"]
+    > :is([aria-label*="Voice Call"], [aria-label*="Video Call"]):hover {
+    background: #009cd8 !important;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section
+    [class*="toolbar_"]
+    > :is([aria-label*="Voice Call"], [aria-label*="Video Call"])
+    svg {
+    color: #fff !important;
+}
+
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="toolbar_"] [class*="searchBar_"] {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #cfe3ea;
+    border-radius: 0;
+}
+
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="toolbar_"] > [class*="search_"] {
+    order: 1;
+    width: 160px;
+    margin: 0;
+    margin-inline-end: 8px;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="toolbar_"] > [class*="search_"] [class*="search_"] {
+    width: 100%;
+}
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="toolbar_"] > [class*="iconWrapper_"] {
+    order: 2;
+}
+
+/* When space runs out, search folds down to its icon so the name stays readable. It opens again on focus. */
+@container sk-head (max-width: 720px) {
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="toolbar_"] > [class*="search_"]:not(:focus-within) {
+        overflow: hidden;
+        width: 32px;
+        direction: rtl;
+    }
+}
+@container sk-head (max-width: 480px) {
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section {
+        padding: 0 8px 0 16px;
+    }
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="channelIcon_"],
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] [class*="hoverableContainer_"] > [class*="gdmIcon_"]:not(:has([class*="avatarStack_"])) {
+        width: 40px !important;
+        height: 40px !important;
+        background-size: 40px;
+    }
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="avatar_"] [role="img"],
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] [class*="hoverableContainer_"] > [class*="gdmIcon_"]:has([class*="avatarStack_"]) {
+        zoom: 2;
+    }
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="titleWrapper_"]:not(:has([class*="parentChannelName_"])) [class*="title_"],
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="titleWrapper_"]:not(:has([class*="parentChannelName_"])) [class*="title_"] *,
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] [class*="hoverableContainer_"] > :not([class*="gdmIcon_"]) {
+        font-size: 20px;
+        line-height: 26px;
+    }
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="toolbar_"] > [class*="iconWrapper_"] {
+        margin-inline-start: 0 !important;
+    }
+}
+
+/* With ThemeAttributes on, sharper pictures are available for the enlarged avatars. */
+#app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="upperContainer_"] > [class*="children_"] > [class*="avatar_"] img,
+#app-mount [class*="content_"] > [class*="sidebar_"] > [class*="panels_"] > [class*="container_"] [class*="avatar_"] img {
+    content: var(--avatar-url-128);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #app-mount main form [class*="attachButton_"][role="button"],
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="toolbar_"] > [class*="iconWrapper_"] {
+        transition: scale 150ms ease-out;
+    }
+    #app-mount main form [class*="attachButton_"][role="button"]:active,
+    #app-mount [class*="chat_"]:not([class*="chat_"] ~ * *) > [class*="subtitleContainer_"] > section [class*="toolbar_"] > [class*="iconWrapper_"]:active {
+        scale: 0.96;
+    }
+}
+
+/* ---------- Messages ---------- */
+
+#app-mount [class*="chatContent_"] {
+    background: #fff;
+}
+#app-mount [class*="chatGradient"] {
+    display: none;
+}
+
+#app-mount [id^="chat-messages-"] [class*="cozy_"][class*="message_"] {
+    --sk-bubble: var(--sk-selected);
+    --sk-reply: 0px;
+
+    min-height: 0;
+    margin-top: 0;
+    padding: 0 92px 0 68px !important;
+    background: none !important;
+    font-family: var(--sk-font);
+}
+
+#app-mount [id^="chat-messages-"] [class*="cozy_"][class*="groupStart_"] {
+    margin-top: 12px;
+}
+#app-mount [id^="chat-messages-"] [class*="cozy_"][class*="message_"]::before {
+    display: none;
+}
+
+#app-mount [id^="chat-messages-"] [class*="cozy_"][class*="message_"] > [class*="contents_"],
+#app-mount [id^="chat-messages-"] [class*="cozy_"][class*="message_"] > [class*="container_"] {
+    margin-inline: 0 36px;
+}
+
+#app-mount [id^="chat-messages-"] [class*="cozy_"][class*="message_"] > [class*="container_"] {
+    padding: 0;
+}
+#app-mount [id^="chat-messages-"] [class*="cozy_"][class*="message_"] > [class*="container_"] > * {
+    margin-block: 4px;
+}
+
+/* Discord's own timestamps, moved to a column at the right edge. A date in front wraps onto a hidden first line. */
+#app-mount [id^="chat-messages-"] [class*="cozy_"] [class*="contents_"],
+#app-mount [id^="chat-messages-"] [class*="cozy_"] h3[class*="header_"] {
+    position: static;
+    overflow: visible;
+}
+#app-mount [id^="chat-messages-"] [class*="cozy_"] > [class*="container_"] [class*="timestamp_"]:not([class*="edited_"]):has(time) {
+    display: none;
+}
+#app-mount [id^="chat-messages-"] [class*="cozy_"] > [class*="contents_"] [class*="timestamp_"]:not([class*="edited_"]):has(time) {
+    position: absolute;
+    top: calc(9px + var(--sk-reply));
+    right: 0;
+    left: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    overflow: hidden;
+    width: 76px;
+    height: 18px;
+    margin: 0;
+    color: var(--sk-time);
+    font: 600 12px/18px var(--sk-font);
+    font-variant-numeric: tabular-nums;
+    text-align: start;
+    white-space: normal;
+    opacity: 1;
+}
+
+#app-mount [id^="chat-messages-"] [class*="cozy_"] [class*="avatarDecoration_"] {
+    display: none;
+}
+
+#app-mount [id^="chat-messages-"] [class*="cozy_"][class*="message_"]:has(> [class*="repliedMessage_"]) {
+    --sk-reply: 22px;
+}
+#app-mount [id^="chat-messages-"] [class*="cozy_"] > [class*="repliedMessage_"] {
+    margin-inline-end: 36px;
+    color: var(--sk-gray);
+    font-size: 13px;
+}
+#app-mount [id^="chat-messages-"] [class*="cozy_"] > [class*="repliedMessage_"]::before {
+    border-color: #a5d9ee;
+}
+
+#app-mount [id^="chat-messages-"] [class*="cozy_"] img[class*="avatar_"] {
+    top: var(--sk-reply);
+    left: 16px;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    border-radius: 50%;
+}
+
+#app-mount [id^="chat-messages-"] [class*="cozy_"] h3[class*="header_"] {
+    display: block;
+    min-height: 0;
+    line-height: 18px;
+}
+
+#app-mount [id^="chat-messages-"] [class*="cozy_"] h3 [class*="username_"] {
+    color: var(--sk-gray) !important;
+    background: none !important;
+    -webkit-text-fill-color: currentcolor;
+    font: 12px/18px var(--sk-font);
+}
+
+/* Includes Nitro's custom name fonts and colors. */
+#app-mount [id^="chat-messages-"] [class*="cozy_"] h3 [class*="username_"] *,
+#app-mount [class*="members_"] [class*="username_"] *,
+#app-mount [class*="peopleColumn_"] [class*="username_"] * {
+    background: none !important;
+    color: inherit !important;
+    font: inherit;
+    -webkit-text-fill-color: currentcolor;
+}
+
+#app-mount [id^="chat-messages-"] [class*="cozy_"] h3 [class*="clanTag"],
+#app-mount [id^="chat-messages-"] [class*="cozy_"] h3 [class*="chipletContainer"] {
+    display: none;
+}
+
+#app-mount [id^="chat-messages-"]
+    [class*="cozy_"]:not([class*="isSystemMessage_"], [class*="systemMessage_"])
+    [class*="contents_"]
+    > [id^="message-content-"]:not(:empty) {
+    position: relative;
+    overflow: visible;
+    box-sizing: border-box;
+    min-height: 36px;
+    margin: 0;
+    /* The bubble spans the conversation as in Skype, while lines stay a readable length. */
+    padding: 8px max(16px, 100% - 616px) 8px 16px;
+    border-radius: 5px;
+    background: var(--sk-bubble);
+    color: var(--sk-text);
+    font: 14px/20px var(--sk-font);
+    overflow-wrap: anywhere;
+}
+
+/* The pointer towards the sender. */
+#app-mount [id^="chat-messages-"]
+    [class*="cozy_"][class*="groupStart_"]
+    [class*="contents_"]
+    > [id^="message-content-"]:not(:empty)::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: -6px;
+    border: solid transparent;
+    border-width: 6px 6px 6px 0;
+    border-right-color: var(--sk-bubble);
+}
+
+/* Replaces the edge marker Discord draws on messages that mention you, or that you jumped or are replying to. */
+#app-mount [id^="chat-messages-"]
+    [class*="cozy_"]:is([class*="mentioned_"], [class*="replying_"], [class*="highlighted_"])
+    [class*="contents_"]
+    > [id^="message-content-"]:not(:empty) {
+    box-shadow: inset 4px 0 var(--sk-mark, var(--sk-ring));
+}
+#app-mount [id^="chat-messages-"] [class*="cozy_"][class*="mentioned_"] {
+    --sk-mark: #f7941e;
+}
+
+/* Consecutive messages share one bubble. */
+#app-mount [id^="chat-messages-"]:has(+ [id^="chat-messages-"] [class*="cozy_"]:not([class*="groupStart_"]))
+    [class*="contents_"]
+    > [id^="message-content-"]:not(:empty) {
+    border-end-start-radius: 0 !important;
+    border-end-end-radius: 0 !important;
+}
+
+#app-mount [id^="chat-messages-"]
+    + [id^="chat-messages-"]
+    [class*="cozy_"]:not([class*="groupStart_"])
+    [class*="contents_"]
+    > [id^="message-content-"]:not(:empty) {
+    border-start-start-radius: 0 !important;
+    border-start-end-radius: 0 !important;
+}
+
+/* Names sit above the bubble in groups, so the avatar and time move down next to it. */
+#app-mount [class*="chat_"]:not(:has(> [class*="subtitleContainer_"] [class*="children_"] > [class*="avatar_"]))
+    [id^="chat-messages-"]:not([data-is-self="true"])
+    [class*="cozy_"][class*="groupStart_"]
+    img[class*="avatar_"] {
+    top: calc(18px + var(--sk-reply));
+}
+#app-mount [class*="chat_"]:not(:has(> [class*="subtitleContainer_"] [class*="children_"] > [class*="avatar_"]))
+    [id^="chat-messages-"]:not([data-is-self="true"])
+    [class*="cozy_"][class*="groupStart_"]
+    h3
+    > [class*="timestamp_"] {
+    top: calc(27px + var(--sk-reply));
+}
+
+/* Own messages: indented to the right, paler, no avatar or name. */
+#app-mount [id^="chat-messages-"][data-is-self="true"] [class*="cozy_"] {
+    --sk-bubble: var(--sk-sent);
+}
+
+#app-mount [id^="chat-messages-"][data-is-self="true"] [class*="cozy_"] > [class*="contents_"],
+#app-mount [id^="chat-messages-"][data-is-self="true"] [class*="cozy_"] > [class*="container_"] {
+    margin-inline: 36px 0;
+}
+
+#app-mount [id^="chat-messages-"][data-is-self="true"]
+    [class*="cozy_"]
+    [class*="contents_"]
+    > img[class*="avatar_"] {
+    display: none;
+}
+
+/* Hidden by eye only, so screen readers still announce who wrote it. */
+#app-mount [id^="chat-messages-"][data-is-self="true"] [class*="cozy_"] h3[class*="header_"],
+#app-mount [class*="chat_"]:has(> [class*="subtitleContainer_"] [class*="children_"] > [class*="avatar_"]) [id^="chat-messages-"] [class*="cozy_"] h3[class*="header_"] {
+    height: 0;
+    min-height: 0;
+}
+#app-mount [id^="chat-messages-"][data-is-self="true"] [class*="cozy_"] h3 > [class*="headerText_"],
+#app-mount [class*="chat_"]:has(> [class*="subtitleContainer_"] [class*="children_"] > [class*="avatar_"]) [id^="chat-messages-"] [class*="cozy_"] h3 > [class*="headerText_"] {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+}
+
+#app-mount [id^="chat-messages-"][data-is-self="true"]
+    [class*="cozy_"][class*="groupStart_"]
+    [class*="contents_"]
+    > [id^="message-content-"]:not(:empty)::before {
+    right: -6px;
+    left: auto;
+    border-width: 6px 0 6px 6px;
+    border-left-color: var(--sk-bubble);
+}
+
+/* Date headings: plain blue text, no rule. */
+#app-mount [class*="divider_"][role="separator"] {
+    border-color: transparent;
+}
+
+#app-mount [class*="divider_"][role="separator"] > [class*="content_"] {
+    background: #fff;
+    color: var(--sk-link);
+    font: 14px var(--sk-font);
+}
+
+#app-mount [class*="divider_"][role="separator"] [class*="unreadPill_"] {
+    background: none;
+    color: #f7941e;
+    font: 600 12px var(--sk-font);
+}
+
+#app-mount [class*="divider_"][role="separator"] [class*="unreadPillCap_"] {
+    display: none;
+}
+
+#app-mount [class*="newMessagesBar_"] {
+    top: 0;
+    right: 0;
+    left: 0;
+    padding: 0 16px 0 68px;
+    background: #fff6dd;
+    border-bottom: 1px solid #f3e3b3;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#app-mount [class*="newMessagesBar_"] * {
+    color: #6b5a22;
+    font-family: var(--sk-font);
+    font-weight: 400;
+}
+#app-mount [class*="jumpToPresentBar_"] {
+    background: var(--sk-sent);
+    border-radius: 0;
+    box-shadow: none;
+}
+#app-mount [class*="jumpToPresentBar_"] * {
+    color: #0078a8;
+}
+
+#app-mount [id^="chat-messages-"] [class*="cozy_"] [class*="reactions_"] {
+    margin-block: 4px 0;
+    padding: 0;
+}
+#app-mount [class*="reactions_"] [class*="reaction_"] {
+    background: #fff;
+    border: 1px solid #cfe3ea;
+    border-radius: 12px;
+}
+#app-mount [class*="reactions_"] [class*="reactionMe_"] {
+    background: var(--sk-sent);
+    border-color: var(--sk-blue);
+}
+
+/* ---------- Message box ---------- */
+
+#app-mount [class*="page_"] [class*="chat_"] main form {
+    margin: 0;
+    padding: 12px 92px 12px 16px;
+    background: #fff;
+}
+
+#app-mount main form [class*="channelBottomBarArea_"] {
+    position: relative;
+}
+
+#app-mount main form [class*="channelTextArea_"] {
+    margin: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#app-mount main form [class*="scrollableContainer_"] {
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+#app-mount main form [class*="channelTextArea_"] [class*="inner_"] {
+    padding: 0;
+    border: 0;
+}
+#app-mount main form [class*="attachWrapper_"] {
+    flex: none;
+    width: 52px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Skype's round paperclip button. */
+#app-mount main form [class*="attachButton_"][role="button"] {
+    position: static;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: #1cace3;
+}
+
+#app-mount main form [class*="attachButton_"][role="button"]:hover {
+    background: #0095cc;
+}
+#app-mount main form:not(:has([role="textbox"][contenteditable="true"])) [class*="attachWrapper_"] {
+    visibility: hidden;
+}
+#app-mount main form [class*="attachButton_"][role="button"] > * {
+    display: none;
+}
+
+#app-mount main form [class*="attachButton_"][role="button"]::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 36px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' d='m22.5 13.5-7 7.200a2 2 0 0 0 2.9 2.800l7-7.300a4 4 0 0 0-5.7-5.600l-7.4 7.600a6 6 0 0 0 8.5 8.400l5.2-5.3'/%3E%3C/svg%3E");
+}
+
+#app-mount main form [class*="textArea_"][class*="slateContainer_"] {
+    box-sizing: border-box;
+    min-height: 36px;
+    padding: 0 0 0 16px;
+    border: 1px solid #8fd3ee;
+    border-inline-end: 0;
+}
+
+#app-mount main form [class*="slateTextArea_"] {
+    min-height: 34px;
+    padding: 7px 0;
+    color: var(--sk-text);
+    font: 14px/20px var(--sk-font);
+}
+
+#app-mount main form [class*="placeholder_"] {
+    left: 16px;
+    color: #999;
+}
+#app-mount main form [class*="inner_"]:not(:has([class*="attachWrapper_"])) {
+    margin-inline-start: 52px;
+}
+#app-mount main form [class*="textArea_"][class*="slateContainer_"]:last-child {
+    border-inline-end: 1px solid #8fd3ee;
+}
+
+#app-mount main form [class*="inner_"] > [class*="buttons_"] {
+    align-items: start;
+    box-sizing: border-box;
+    height: auto;
+    margin: 0;
+    padding: 1px 8px 0 0;
+    border: 1px solid #8fd3ee;
+    border-inline-start: 0;
+}
+
+#app-mount
+    main
+    form
+    [class*="inner_"]:focus-within
+    > :is([class*="textArea_"], [class*="buttons_"]) {
+    border-color: var(--sk-blue);
+}
+#app-mount main form [class*="buttons_"] [role="button"] svg {
+    width: 18px;
+    height: 18px;
+    color: var(--sk-blue);
+}
+#app-mount main form [class*="buttons_"] {
+    --icon-default: var(--sk-blue);
+    --interactive-icon-default: var(--sk-blue);
+    --interactive-text-default: var(--sk-blue);
+}
+
+#app-mount
+    main
+    form
+    [class*="buttons_"]
+    > :is([class*="container_"]:has([aria-label*="Gift"]), [class*="app-launcher-entrypoint"]) {
+    display: none;
+}
+
+/* Skype's send arrow. Only drawn: Enter sends. */
+#app-mount main form:has([role="textbox"][contenteditable="true"]) [class*="channelBottomBarArea_"]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -44px;
+    width: 36px;
+    height: 36px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 16 16'%3E%3Cpath fill='%2300aff0' d='M0 2.2 16 7 2.6 14.5l1.3-5.3L10 7.3 3.5 7 0 2.2Z'/%3E%3C/svg%3E") center no-repeat;
+    pointer-events: none;
+}
+
+/* ---------- Participants, Home ---------- */
+
+/* The profile panel stays closed, as in the plugin. Click the name in the header for the profile. */
+#app-mount [class*="chat_"] > [class*="content_"] > aside:has([class*="user-profile-sidebar"]),
+#app-mount [class*="chat_"] > [class*="subtitleContainer_"] [class*="toolbar_"] > [aria-label*="User Profile"] {
+    display: none !important;
+}
+
+/* The start of a one-to-one chat: the header shows who it is, so the big avatar and titles go. */
+#app-mount [class*="chat_"]:has(> [class*="subtitleContainer_"] [class*="children_"] > [class*="avatar_"]) ol[class*="scrollerInner_"] > [class*="container_"]:first-of-type > :is([role="img"], h3),
+#app-mount [class*="chat_"]:has(> [class*="subtitleContainer_"] [class*="children_"] > [class*="avatar_"]) ol[class*="scrollerInner_"] > [class*="container_"]:first-of-type > [class*="description_"] > h3 {
+    display: none;
+}
+#app-mount [class*="chat_"]:has(> [class*="subtitleContainer_"] [class*="children_"] > [class*="avatar_"]) ol[class*="scrollerInner_"] > [class*="container_"]:first-of-type {
+    color: var(--sk-gray);
+    text-align: center;
+}
+#app-mount [class*="chat_"]:has(> [class*="subtitleContainer_"] [class*="children_"] > [class*="avatar_"]) ol[class*="scrollerInner_"] > [class*="container_"]:first-of-type [class*="responsive_"] {
+    justify-content: center;
+}
+
+#app-mount :is([class*="membersWrap_"], [class*="members_"]) {
+    background: var(--sk-side);
+    border-color: #dcebf0;
+
+    --background-base-lowest: var(--sk-side);
+    --background-base-lower: var(--sk-side);
+    --background-base-low: var(--sk-side);
+    --background-gradient-lowest: var(--sk-side);
+}
+#app-mount [class*="members_"] h3 {
+    color: var(--sk-gray);
+    font: 13px var(--sk-font);
+}
+
+#app-mount [class*="members_"] [class*="username_"] {
+    color: var(--sk-text) !important;
+    background: none !important;
+    -webkit-text-fill-color: currentcolor;
+    font: 14px var(--sk-font);
+}
+
+#app-mount
+    [class*="members_"]
+    :is(
+        [class*="nameplate"],
+        [class*="clanTag"],
+        [class*="chipletContainer"],
+        [class*="avatarDecoration_"]
+    ) {
+    display: none;
+}
+
+#app-mount main[class*="container_"]:has([class*="peopleColumn_"]) > section {
+    height: 81px;
+    padding-inline: 24px;
+    background: #fff;
+    border-bottom: 1px solid var(--sk-line);
+}
+
+#app-mount [class*="peopleColumn_"],
+#app-mount [class*="nowPlayingColumn_"],
+#app-mount [class*="nowPlayingColumn_"] aside {
+    background: #fff;
+    font-family: var(--sk-font);
+}
+
+#app-mount main:has(> * > [class*="peopleColumn_"]) > section [class*="upperContainer_"] {
+    height: 80px;
+}
+#app-mount
+    main:has(> * > [class*="peopleColumn_"])
+    > section
+    :is([class*="iconWrapper_"], [class*="divider_"], [class*="dot_"]) {
+    display: none;
+}
+#app-mount main:has(> * > [class*="peopleColumn_"]) > section [class*="titleWrapper_"] * {
+    color: var(--sk-text);
+    font: 300 24px/32px var(--sk-light);
+}
+#app-mount main:has(> * > [class*="peopleColumn_"]) > section [class*="tabBar_"] {
+    gap: 16px;
+    margin-inline-start: 32px;
+}
+
+#app-mount main:has(> * > [class*="peopleColumn_"]) > section [role="tab"] {
+    min-width: 0;
+    margin: 0;
+    padding: 4px 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    color: var(--sk-text);
+    font: 14px var(--sk-font);
+    text-transform: uppercase;
+}
+
+#app-mount main:has(> * > [class*="peopleColumn_"]) > section [role="tab"] * {
+    color: inherit;
+    font: inherit;
+}
+#app-mount
+    main:has(> * > [class*="peopleColumn_"])
+    > section
+    [role="tab"]:is([aria-selected="true"], :hover) {
+    color: var(--sk-link);
+    box-shadow: 0 2px var(--sk-blue);
+}
+
+#app-mount [class*="peopleColumn_"] [class*="searchBar_"] * {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+#app-mount [class*="peopleColumn_"] {
+    --icon-default: var(--sk-blue);
+    --interactive-icon-default: var(--sk-blue);
+    --interactive-text-default: var(--sk-blue);
+}
+
+#app-mount [class*="peopleColumn_"] [class*="searchBar_"] > * {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #cfe3ea;
+    border-radius: 0;
+}
+
+#app-mount [class*="peopleColumn_"] [class*="avatarDecoration_"] {
+    display: none;
+}
+#app-mount [class*="nowPlayingColumn_"] h2 {
+    font: 300 20px var(--sk-light);
+}
+
+/* The line from the avatar down to a thread. Your own messages have no avatar, so no line either. */
+#app-mount [id^="chat-messages-"] [class*="hasThread_"][class*="cozy_"]::after {
+    border-color: #a5d9ee;
+}
+#app-mount [id^="chat-messages-"][data-is-self="true"] [class*="hasThread_"][class*="cozy_"]::after {
+    display: none;
+}
+
+#app-mount :is([class*="membersWrap_"], [class*="members_"]) {
+    --background-gradient-chat: var(--sk-side);
+}
+
+#app-mount [class*="reactions_"] [class*="reactionCount_"] {
+    color: var(--sk-ring);
+}
+
+/* ---------- Font ----------
+ * A subset of Selawik, Microsoft's free lookalike of Segoe UI, for computers without Segoe UI (Mac, Linux).
+ * Copyright 2015 Microsoft Corporation, SIL Open Font License 1.1: https://scripts.sil.org/OFL
+ */
+
+@font-face {
+    font-family: "ClassicSkype UI";
+    font-weight: 300;
+    src: url("data:font/woff2;base64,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") format("woff2");
+}
+@font-face {
+    font-family: "ClassicSkype UI";
+    font-weight: 400 500;
+    src: url("data:font/woff2;base64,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") format("woff2");
+}
+@font-face {
+    font-family: "ClassicSkype UI";
+    font-weight: 600 700;
+    src: url("data:font/woff2;base64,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") format("woff2");
+}

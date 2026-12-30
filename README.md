@@ -1,6 +1,6 @@
 # ClassicSkype
 
-A Vencord userplugin that turns Discord into Skype 7 for Windows. The layout, colors and measurements follow [this Skype 7.0 screenshot](https://media.betanews.com/uploads/2014/12/skype7.png).
+A Vencord userplugin that turns Discord into Skype 7 for Windows. There is also a [CSS-only theme](#css-only-theme) that needs no custom build. The layout, colors and measurements follow [this Skype 7.0 screenshot](https://media.betanews.com/uploads/2014/12/skype7.png).
 
 ![One-to-one chat](docs/chat.png)
 
@@ -18,7 +18,7 @@ These are captures of the running plugin. All names, avatars, servers and messag
 
 Click your own name to open settings, or a contact's name in the header to open their profile. Mute, deafen and hang up are in the **Call** menu. Use the arrow keys to move between menus and tabs.
 
-## Options
+## Plugin options
 
 | Option | Default | Effect |
 |---|---|---|
@@ -27,14 +27,36 @@ Click your own name to open settings, or a contact's name in the header to open 
 | Discord buttons | Off | Shows the Gift and Apps buttons in the message box |
 | Profile panel | Off | Allows Discord's profile panel next to one-to-one chats |
 
-## Install in a Vencord source checkout
+## Install the plugin in a Vencord source checkout
 
 1. Copy the entire `classicSkype` folder to `src/userplugins/classicSkype`, replacing any older copy.
 2. Run `pnpm install --frozen-lockfile` and `pnpm build --dev` from the Vencord root.
 3. Close Discord, run `pnpm inject`, and select the Discord installation. Keep the checkout in place.
 4. Restart Discord. ClassicSkype is enabled by default and can be turned off in Vencord's Plugins settings.
 
-## Notes
+## CSS-only theme
+
+[`ClassicSkype.theme.css`](ClassicSkype.theme.css) is the same look as a plain theme, for a normal Vencord install with no custom build. Turn the plugin off if you use this.
+
+1. In Discord, open Settings > Vencord > Themes, go to the online themes tab, and add this link:
+   ```
+   https://raw.githubusercontent.com/umyeshihello/ClassicSkype/main/ClassicSkype.theme.css
+   ```
+   Or download the file, put it in the themes folder, and enable it there.
+2. Turn on Vencord's built-in **ThemeAttributes** plugin. Without it, your own messages stay on the left.
+3. Set Discord to its Light theme for the closest match. Dark works, with small differences.
+
+Point at **Groups**, or click **All groups** in a server, to list your servers. Point at your own name for mute, deafen and settings.
+
+What CSS cannot do:
+
+- The menu bar and send arrow are only drawn, so they do nothing when clicked. Enter sends.
+- There is no Contacts list in the sidebar, no Today / Yesterday headings in Recent, and no mention counts next to one-to-one chats.
+- Servers do not show a participant count. Group chats do, with Discord in English.
+
+It has been compared with the plugin on mock pages built from Discord's stylesheets, not in a signed-in client. The file includes a subset of [Selawik](https://github.com/microsoft/Selawik), Copyright 2015 Microsoft Corporation, under the [SIL Open Font License 1.1](https://scripts.sil.org/OFL).
+
+## Plugin notes
 
 - Tested live in Firefox with Vencord Web on revision `39263b0`. Not tested signed in on the desktop client, or during a call.
 - The bubble layout needs Discord's default (Cozy) message display. Compact mode keeps its own layout.
