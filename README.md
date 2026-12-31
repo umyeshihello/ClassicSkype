@@ -36,11 +36,14 @@ Click your own name to open settings, or a contact's name in the header to open 
 
 ## CSS-only theme
 
-[`ClassicSkype.theme.css`](ClassicSkype.theme.css) is the same look as a plain theme, for a normal Vencord install with no custom build. Turn the plugin off if you use this.
+The same look as a plain theme, for a normal Vencord install with no custom build. Turn the plugin off if you use this. There are two versions that look the same, so enable only one:
+
+- [`ClassicSkype.v2.theme.css`](ClassicSkype.v2.theme.css) (recommended) is much lighter on the browser. It relies more on Discord's exact class names, so a Discord update is more likely to break it.
+- [`ClassicSkype.theme.css`](ClassicSkype.theme.css) is the slower original. Use it if an update breaks v2.
 
 1. In Discord, open Settings > Vencord > Themes, go to the online themes tab, and add this link:
    ```
-   https://raw.githubusercontent.com/umyeshihello/ClassicSkype/main/ClassicSkype.theme.css
+   https://raw.githubusercontent.com/umyeshihello/ClassicSkype/main/ClassicSkype.v2.theme.css
    ```
    Or download the file, put it in the themes folder, and enable it there.
 2. Turn on Vencord's built-in **ThemeAttributes** plugin. Without it, your own messages stay on the left.
@@ -54,7 +57,7 @@ What CSS cannot do:
 - There is no Contacts list in the sidebar, no Today / Yesterday headings in Recent, and no mention counts next to one-to-one chats.
 - Servers do not show a participant count. Group chats do, with Discord in English.
 
-It has been compared with the plugin on mock pages built from Discord's stylesheets, not in a signed-in client. The file includes a subset of [Selawik](https://github.com/microsoft/Selawik), Copyright 2015 Microsoft Corporation, under the [SIL Open Font License 1.1](https://scripts.sil.org/OFL).
+The original has been compared with the plugin, and v2 with the original, on mock pages built from Discord's stylesheets, not in a signed-in client. Both files include a subset of [Selawik](https://github.com/microsoft/Selawik), Copyright 2015 Microsoft Corporation, under the [SIL Open Font License 1.1](https://scripts.sil.org/OFL).
 
 ## Plugin notes
 
